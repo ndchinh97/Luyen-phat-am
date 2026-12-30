@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BÀI TẬP TỰ LUYỆN PHÁT ÂM (PRONUNCIATION PRACTICE)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body, h1, h2, h3, h4, button, input, select, textarea {
+      font-family: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      background-color: #f0f7ff;
+    }
+    .target-word u {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+      font-weight: 700;
+      color: #0369a1;
+    }
+    .option-correct .target-word u {
+      color: #15803d;
+    }
+    .option-wrong .target-word u {
+      color: #b91c1c;
+    }
+    .clickable-word {
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 2px 5px;
+      margin: -2px -5px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .clickable-word:hover {
+      background-color: rgba(14, 165, 233, 0.14);
+      color: #0284c7;
+    }
+    .clickable-word:hover u {
+      color: #0284c7;
+    }
+    .word-speaking {
+      background-color: #bae6fd !important;
+      color: #0369a1 !important;
+    }
+    .speaker-btn:active {
+      transform: scale(0.92);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-sky-600 to-blue-700 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-7 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-normal leading-snug">
+        BÀI TẬP TỰ LUYỆN PHÁT ÂM
+      </h1>
+      <p class="text-sky-100 text-sm sm:text-base font-medium mt-1">
+        (PRONUNCIATION PRACTICE — 5 PHẦN • 250 CÂU HỎI)
+      </p>
+      <p class="text-sky-200 text-xs sm:text-sm mt-2">
+        Bấm vào biểu tượng <span class="inline-block bg-white/20 px-1.5 py-0.5 rounded">🔊</span> để nghe phát âm chuẩn từng từ trước khi chọn đáp án.
+      </p>
+    </div>
+  </header>
+
+  <!-- Student Info & Submit Bar -->
+  <section class="bg-white border-b border-sky-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-end gap-3">
+        <div class="flex-1">
+          <label for="student-name" class="block text-xs font-semibold text-slate-600 mb-1">
+            Họ và tên học sinh <span class="text-red-500">*</span>
+          </label>
+          <input
+            id="student-name"
+            type="text"
+            placeholder="Nhập họ và tên của em (ví dụ: Nguyễn Minh Anh)..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+          />
+        </div>
+        <div class="w-full md:w-44">
+          <label for="student-class" class="block text-xs font-semibold text-slate-600 mb-1">
+            Lớp
+          </label>
+          <input
+            id="student-class"
+            type="text"
+            placeholder="VD: 9A9, 6A7..."
+            list="class-suggestions"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+          />
+          <datalist id="class-suggestions">
+            <option value="6A1"></option>
+            <option value="6A7"></option>
+            <option value="7A1"></option>
+            <option value="8A1"></option>
+            <option value="9A1"></option>
+            <option value="9A9"></option>
+          </datalist>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-submit-result"
+            onclick="submitResult()"
+            class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 whitespace-nowrap"
+          >
+            <span>📤</span>
+            <span>Nộp bài / Gửi kết quả cho thầy</span>
+          </button>
+        </div>
+      </div>
+      <div id="submit-inline-msg" class="hidden mt-2 text-xs font-semibold"></div>
+    </div>
+  </section>
+
+  <!-- Main Sticky Dashboard & Tabs -->
+  <div class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-sky-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 pt-3 pb-2">
+      <!-- Tabs -->
+      <div class="flex overflow-x-auto no-scrollbar gap-2 pb-2" id="tabs-container">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Exercise Stats Bar & Filters (hidden on Teacher tab) -->
+      <div id="exercise-toolbar">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-2 border-t border-slate-100">
+          <!-- Stats -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+            <div class="bg-slate-100 px-3 py-1.5 rounded-lg font-medium text-slate-700">
+              Đã làm: <span id="stat-done" class="font-bold text-slate-900">0</span>/50
+            </div>
+            <div class="bg-green-50 border border-green-200 px-3 py-1.5 rounded-lg font-medium text-green-700">
+              Đúng: <span id="stat-correct" class="font-bold">0</span>
+            </div>
+            <div class="bg-red-50 border border-red-200 px-3 py-1.5 rounded-lg font-medium text-red-700">
+              Sai: <span id="stat-wrong" class="font-bold">0</span>
+            </div>
+            <div class="bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-lg font-medium text-sky-700">
+              Điểm: <span id="stat-score" class="font-bold">0%</span>
+            </div>
+          </div>
+
+          <!-- Filters & Reset -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex bg-slate-100 p-1 rounded-lg text-xs font-medium">
+              <button data-filter="all" class="filter-btn px-2.5 py-1 rounded-md bg-white text-sky-700 shadow-sm transition">Tất cả</button>
+              <button data-filter="unanswered" class="filter-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Chưa làm</button>
+              <button data-filter="wrong" class="filter-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Câu sai</button>
+            </div>
+            <button id="btn-reset" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition">
+              Làm lại phần này
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mt-2.5">
+          <div id="progress-bar" class="bg-sky-500 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <!-- Exercise View -->
+    <div id="exercise-view">
+      <!-- Section intro -->
+      <div id="section-intro" class="bg-white rounded-2xl p-4 sm:p-5 mb-6 border border-sky-100 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 id="section-title" class="text-lg sm:text-xl font-bold text-slate-800">Exercise 1: Nguyên âm (Vowels)</h2>
+          <p id="section-desc" class="text-sm text-slate-500 mt-0.5">Chọn từ có phần gạch chân phát âm khác với các từ còn lại.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+          <span>Giọng đọc:</span>
+          <select id="voice-select" class="bg-white border border-slate-300 rounded-md px-2 py-1 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="en-US">Anh - Mỹ (en-US)</option>
+            <option value="en-GB">Anh - Anh (en-GB)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Questions List -->
+      <div id="questions-container" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Empty filter message -->
+      <div id="empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200">
+        <p class="text-4xl mb-2">🎉</p>
+        <p class="text-slate-700 font-semibold">Không có câu hỏi nào trong mục lọc này.</p>
+        <button onclick="setFilter('all')" class="mt-3 text-sm font-medium text-sky-600 hover:underline">Xem lại tất cả câu hỏi</button>
+      </div>
+    </div>
+
+    <!-- Teacher Dashboard View -->
+    <div id="teacher-view" class="hidden fade-in">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-sky-100 shadow-sm mb-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+              <span>📊</span> Bảng điểm giáo viên (Dành cho GV)
+            </h2>
+            <p class="text-sm text-slate-500 mt-0.5">
+              Danh sách kết quả học sinh nộp trực tiếp theo thời gian thực. Tổng số bài nộp: <span id="teacher-total-count" class="font-bold text-sky-700">0</span>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-sm">
+              <span>📥</span> Xuất CSV / Excel
+            </button>
+            <button onclick="openClearAllModal()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <span>🗑️</span> Xóa bảng điểm
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="teacher-search"
+            type="text"
+            oninput="renderTeacherTable()"
+            placeholder="Tìm theo tên học sinh hoặc lớp (ví dụ: Minh Anh, 9A9)..."
+            class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+          <select
+            id="teacher-part-filter"
+            onchange="renderTeacherTable()"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+          >
+            <option value="all">Tất cả các phần</option>
+            <option value="Ex 1: Nguyên âm">Ex 1: Nguyên âm</option>
+            <option value="Ex 2: Phụ âm">Ex 2: Phụ âm</option>
+            <option value="Ex 3: Tổng hợp">Ex 3: Tổng hợp</option>
+            <option value="Ex 4: Đuôi -s/-es">Ex 4: Đuôi -s/-es</option>
+            <option value="Ex 5: Đuôi -ed">Ex 5: Đuôi -ed</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600 font-bold">
+              <tr>
+                <th class="px-4 py-3 text-center w-12">STT</th>
+                <th class="px-4 py-3">Họ và tên</th>
+                <th class="px-4 py-3 text-center">Lớp</th>
+                <th class="px-4 py-3">Phần làm</th>
+                <th class="px-4 py-3 text-center">Số câu đúng</th>
+                <th class="px-4 py-3 text-center">Điểm (/10)</th>
+                <th class="px-4 py-3">Câu sai</th>
+                <th class="px-4 py-3 whitespace-nowrap">Thời gian nộp</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-table-body" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="8" class="px-4 py-10 text-center text-slate-400">Đang tải dữ liệu bảng điểm...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Submit Success Modal -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 text-center fade-in">
+      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-3xl">✅</div>
+      <h3 class="text-xl font-extrabold text-slate-800">Đã gửi kết quả thành công về cho thầy!</h3>
+      <p class="text-sm text-slate-500 mt-1">Kết quả của em đã được lưu vào bảng điểm giáo viên.</p>
+
+      <div id="submit-summary-box" class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-sm space-y-1.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 mt-5">
+        <button onclick="copySummaryForZalo()" id="btn-copy-zalo" class="flex-1 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition flex items-center justify-center gap-1.5">
+          <span>📋</span> <span>Sao chép kết quả (gửi Zalo)</span>
+        </button>
+        <button onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+          Đóng
+        </button>
+      </div>
+      <p id="copy-feedback" class="hidden text-xs font-semibold text-emerald-600 mt-2">Đã sao chép! Em có thể dán (Paste) vào Zalo để gửi cho thầy.</p>
+    </div>
+  </div>
+
+  <!-- Reset Current Part Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center fade-in">
+      <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3 text-xl">↺</div>
+      <h3 class="text-lg font-bold text-slate-800">Làm lại phần này?</h3>
+      <p class="text-sm text-slate-500 mt-1">Tất cả đáp án đã chọn trong <span id="reset-modal-title" class="font-semibold text-slate-700"></span> sẽ được xoá để bạn làm lại từ đầu.</p>
+      <div class="flex gap-3 mt-5">
+        <button id="cancel-reset" class="flex-1 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Huỷ</button>
+        <button id="confirm-reset" class="flex-1 px-4 py-2 rounded-xl bg-amber-500 text-white font-semibold text-sm hover:bg-amber-600">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear All Scores Modal -->
+  <div id="clear-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center fade-in">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3 text-xl">🗑️</div>
+      <h3 class="text-lg font-bold text-slate-800">Xóa toàn bộ bảng điểm?</h3>
+      <p class="text-sm text-slate-500 mt-1">Hành động này sẽ xóa vĩnh viễn tất cả kết quả học sinh đã nộp trên hệ thống.</p>
+      <div class="flex gap-3 mt-5">
+        <button onclick="document.getElementById('clear-modal').classList.add('hidden')" class="flex-1 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Huỷ</button>
+        <button onclick="confirmClearAllScores()" class="flex-1 px-4 py-2 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700">Xóa hết</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10 text-center text-xs text-slate-500">
+    Trang web luyện phát âm tiếng Anh tương tác • Hỗ trợ Text-to-Speech (Web Speech API)
+  </footer>
+
+  <!-- Firebase Integration -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let submissionsCol = null;
+
+    async function initCloudStorage() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          window.cloudReady = false;
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        submissionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'pronunciation_submissions');
+        window.cloudReady = true;
+
+        // Real-time listener for Teacher Dashboard
+        onSnapshot(
+          submissionsCol,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((docSnap) => {
+              list.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            // Sort newest first in JS memory
+            list.sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+            window.allSubmissions = list;
+            if (typeof window.renderTeacherTable === 'function') {
+              window.renderTeacherTable();
+            }
+          },
+          (error) => {
+            console.error('Lỗi tải bảng điểm:', error);
+          }
+        );
+      } catch (err) {
+        console.error('Không thể kết nối lưu trữ đám mây:', err);
+        window.cloudReady = false;
+      }
+    }
+
+    window.saveSubmissionToCloud = async (record) => {
+      if (!currentUser || !submissionsCol) {
+        // Fallback in-memory if offline/no config
+        window.allSubmissions = [record, ...(window.allSubmissions || [])];
+        if (typeof window.renderTeacherTable === 'function') window.renderTeacherTable();
+        return true;
+      }
+      await addDoc(submissionsCol, record);
+      return true;
+    };
+
+    window.clearAllSubmissionsFromCloud = async () => {
+      if (!currentUser || !submissionsCol) {
+        window.allSubmissions = [];
+        if (typeof window.renderTeacherTable === 'function') window.renderTeacherTable();
+        return;
+      }
+      const snap = await getDocs(submissionsCol);
+      const promises = [];
+      snap.forEach((d) => {
+        promises.push(deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pronunciation_submissions', d.id)));
+      });
+      await Promise.all(promises);
+    };
+
+    initCloudStorage();
+  </script>
+
+  <script>
+    // Helper to strip HTML tags for TTS
+    function stripTags(html) {
+      return html.replace(/<[^>]*>/g, '').trim();
+    }
+
+    // Build question object concisely
+    function makeQ(num, options, answer, diffSound, commonSound, note = '') {
+      return { num, options, answer, diffSound, commonSound, note };
+    }
+
+    const EXERCISES = [
+      {
+        id: 'ex1',
+        tabLabel: 'Ex 1: Nguyên âm',
+        title: 'Exercise 1: Nguyên âm (Vowels)',
+        desc: 'Mark the letter A, B, C or D to indicate the word whose underlined part is pronounced differently.',
+        questions: [
+          makeQ(1, ['<u>a</u>rea', '<u>a</u>rrange', '<u>a</u>rrive', '<u>a</u>llow'], 0, '/eə/', '/ə/'),
+          makeQ(2, ['fl<u>oo</u>r', 'd<u>oo</u>r', 'n<u>oo</u>dles', 'b<u>oa</u>rd'], 2, '/uː/', '/ɔː/'),
+          makeQ(3, ['<u>eigh</u>t', 'w<u>eigh</u>t', 'h<u>eigh</u>t', 'st<u>raigh</u>t'], 2, '/aɪ/', '/eɪ/'),
+          makeQ(4, ['d<u>ou</u>bt', 'f<u>ou</u>nd', 's<u>ou</u>nd', 't<u>ou</u>ch'], 3, '/ʌ/', '/aʊ/'),
+          makeQ(5, ['h<u>ea</u>d', 'h<u>ea</u>t', 'l<u>ea</u>ve', 'ch<u>ea</u>p'], 0, '/e/', '/iː/'),
+          makeQ(6, ['f<u>a</u>ce', 'del<u>a</u>y', 'st<u>a</u>y', 'prep<u>a</u>re'], 3, '/eə/', '/eɪ/'),
+          makeQ(7, ['b<u>ea</u>ch', 'r<u>ea</u>dy', 'm<u>ea</u>t', 'p<u>ea</u>ch'], 1, '/e/', '/iː/'),
+          makeQ(8, ['r<u>i</u>ght', 'pr<u>i</u>vate', 'real<u>i</u>se', '<u>i</u>llness'], 3, '/ɪ/', '/aɪ/'),
+          makeQ(9, ['en<u>ou</u>gh', 'c<u>ou</u>ntry', 'thr<u>ou</u>gh', 'enc<u>ou</u>rage'], 2, '/uː/', '/ʌ/'),
+          makeQ(10, ['dev<u>i</u>ce', 'serv<u>i</u>ce', 'off<u>i</u>ce', 'pract<u>i</u>ce'], 0, '/aɪ/', '/ɪ/'),
+          makeQ(11, ['sp<u>a</u>ce', 'pl<u>a</u>n', 'volc<u>a</u>no', 'l<u>a</u>zy'], 1, '/æ/', '/eɪ/'),
+          makeQ(12, ['sh<u>ow</u>', 'foll<u>ow</u>', 'all<u>ow</u>', 'thr<u>ow</u>'], 2, '/aʊ/', '/əʊ/'),
+          makeQ(13, ['d<u>e</u>licious', 'd<u>e</u>cade', 'd<u>e</u>cide', 'd<u>e</u>parture'], 1, '/e/', '/ɪ/'),
+          makeQ(14, ['<u>a</u>fraid', '<u>a</u>gree', '<u>a</u>bout', '<u>a</u>lways'], 3, '/ɔː/', '/ə/'),
+          makeQ(15, ['p<u>u</u>re', 'p<u>u</u>t', 'f<u>u</u>ll', 'p<u>u</u>sh'], 0, '/ʊə/', '/ʊ/'),
+          makeQ(16, ['f<u>ar</u>mer', 'sm<u>ar</u>t', 'li<u>ar</u>', 'M<u>ar</u>ch'], 2, '/ə/', '/ɑː/'),
+          makeQ(17, ['w<u>a</u>sh', 'ch<u>o</u>colate', 'sh<u>o</u>pping', '<u>a</u>ctor'], 3, '/æ/', '/ɒ/'),
+          makeQ(18, ['m<u>i</u>rror', 'c<u>i</u>rcle', 'f<u>i</u>rst', 'd<u>i</u>rty'], 0, '/ɪ/', '/ɜː/'),
+          makeQ(19, ['sh<u>are</u>', 'squ<u>are</u>', '<u>are</u>', 'comp<u>are</u>'], 2, '/ɑː/', '/eə/'),
+          makeQ(20, ['luxur<u>y</u>', 't<u>y</u>pe', 'p<u>y</u>ramid', 'chemistr<u>y</u>'], 1, '/aɪ/', '/ɪ/'),
+          makeQ(21, ['app<u>ear</u>', 'p<u>ear</u>', 'cl<u>ear</u>', 'd<u>ear</u>'], 1, '/eə/', '/ɪə/'),
+          makeQ(22, ['pot<u>a</u>to', 'concentr<u>a</u>te', 'l<u>a</u>tely', 'g<u>a</u>ther'], 3, '/æ/', '/eɪ/'),
+          makeQ(23, ['fl<u>oo</u>d', 'f<u>oo</u>d', 'bamb<u>oo</u>', 'ch<u>oo</u>se'], 0, '/ʌ/', '/uː/'),
+          makeQ(24, ['p<u>ou</u>r', '<u>ou</u>r', 'disc<u>ou</u>nt', 'l<u>ou</u>d'], 0, '/ɔː/', '/aʊ/'),
+          makeQ(25, ['l<u>a</u>yer', 'fr<u>a</u>me', '<u>a</u>rtisan', 'pl<u>a</u>ce'], 2, '/ɑː/', '/eɪ/'),
+          makeQ(26, ['dent<u>i</u>st', 'v<u>i</u>sit', 'f<u>i</u>nish', 'bes<u>i</u>des'], 3, '/aɪ/', '/ɪ/'),
+          makeQ(27, ['br<u>ea</u>th', 'm<u>ea</u>t', 't<u>ea</u>ch', 'b<u>ea</u>ch'], 0, '/e/', '/iː/'),
+          makeQ(28, ['r<u>ea</u>son', 'cl<u>ea</u>r', 'm<u>ea</u>n', 'pl<u>ea</u>se'], 1, '/ɪə/', '/iː/'),
+          makeQ(29, ['c<u>ou</u>rse', 'c<u>ou</u>rt', 'c<u>ou</u>rage', 'p<u>ou</u>r'], 2, '/ʌ/', '/ɔː/'),
+          makeQ(30, ['pl<u>ea</u>sure', 'p<u>ea</u>nut', 'h<u>ea</u>vy', 'd<u>ea</u>fness'], 1, '/iː/', '/e/'),
+          makeQ(31, ['cl<u>ea</u>nse', 'cl<u>ea</u>n', 'tr<u>ea</u>tment', 'm<u>ea</u>ning'], 0, '/e/', '/iː/'),
+          makeQ(32, ['dr<u>i</u>ven', 'kn<u>i</u>fe', 'k<u>i</u>tten', 'w<u>i</u>ndmill'], 1, '/aɪ/', '/ɪ/'),
+          makeQ(33, ['d<u>e</u>parture', 'd<u>e</u>cision', 'd<u>e</u>finition', 'd<u>e</u>lay'], 2, '/e/', '/ɪ/'),
+          makeQ(34, ['val<u>u</u>e', '<u>u</u>seful', 'm<u>u</u>sic', 'c<u>u</u>rrency'], 3, '/ʌ/', '/juː/'),
+          makeQ(35, ['inv<u>i</u>te', 'pol<u>i</u>te', '<u>i</u>ron', 's<u>i</u>gnal'], 3, '/ɪ/', '/aɪ/'),
+          makeQ(36, ['gradu<u>a</u>te', 'concentr<u>a</u>te', 'clim<u>a</u>te', 'investig<u>a</u>te'], 2, '/ə/', '/eɪ/'),
+          makeQ(37, ['parr<u>o</u>t', 'c<u>o</u>nclude', 'c<u>o</u>mpete', 'sch<u>o</u>lar'], 3, '/ɒ/', '/ə/'),
+          makeQ(38, ['y<u>ou</u>ng', 'c<u>ou</u>sin', 'd<u>ou</u>ble', 'f<u>ou</u>nd'], 3, '/aʊ/', '/ʌ/'),
+          makeQ(39, ['bom<u>b</u>', 'clim<u>b</u>', 'livea<u>b</u>le', 'dou<u>b</u>t'], 2, '/b/', 'âm câm'),
+          makeQ(40, ['s<u>i</u>ng', 'bus<u>i</u>ness', 'm<u>i</u>nute', 's<u>i</u>ster'], 1, '/ɪ/ (chữ u→i)', '/ɪ/', 'Ghi chú: "business" phát âm là /ˈbɪznəs/. Nếu chỉ xét chữ "i" gạch chân thì cả 4 đều đọc là /ɪ/, nhưng đáp án chuẩn đề thi là B.'),
+          makeQ(41, ['t<u>a</u>lent', 'f<u>o</u>rtress', 't<u>a</u>lk', 'w<u>a</u>lk'], 0, '/æ/', '/ɔː/'),
+          makeQ(42, ['h<u>o</u>liday', 'p<u>o</u>tato', 'p<u>o</u>tential', 'pr<u>o</u>mote'], 0, '/ɒ/', '/ə/'),
+          makeQ(43, ['gl<u>o</u>bal', '<u>o</u>pen', '<u>o</u>perate', 'sh<u>o</u>wcase'], 2, '/ɒ/', '/əʊ/'),
+          makeQ(44, ['<u>e</u>vent', 'b<u>e</u>tween', 'pr<u>e</u>tend', 'd<u>e</u>spite'], 2, '/e/ hoặc /ɪ/', '/ɪ/', 'Ghi chú: Đáp án chuẩn theo bảng đáp án đề thi là C.'),
+          makeQ(45, ['f<u>i</u>nger', 'bl<u>i</u>nd', 'th<u>i</u>nk', 'r<u>i</u>ng'], 1, '/aɪ/', '/ɪ/'),
+          makeQ(46, ['pass<u>io</u>n', 'nat<u>io</u>n', 'st<u>a</u>tement', 'pat<u>ie</u>nt'], 2, '/eɪ/', '/ə/'),
+          makeQ(47, ['int<u>e</u>nd', 't<u>e</u>nder', 'dep<u>e</u>nd', 'list<u>e</u>n'], 3, '/ə/', '/e/'),
+          makeQ(48, ['dr<u>ough</u>t', '<u>ough</u>t', 'br<u>ough</u>t', 'th<u>ough</u>t'], 0, '/aʊ/', '/ɔː/'),
+          makeQ(49, ['simplif<u>y</u>', 'compan<u>y</u>', 'troph<u>y</u>', 'variet<u>y</u>'], 0, '/aɪ/', '/i/'),
+          makeQ(50, ['d<u>i</u>sappear', 'pr<u>e</u>pare', 'd<u>e</u>velop', 'p<u>e</u>pper'], 3, '/e/', '/ɪ/')
+        ]
+      },
+      {
+        id: 'ex2',
+        tabLabel: 'Ex 2: Phụ âm',
+        title: 'Exercise 2: Phụ âm (Consonants)',
+        desc: 'Mark the letter A, B, C or D to indicate the word whose underlined part is pronounced differently.',
+        questions: [
+          makeQ(1, ['<u>ch</u>emistry', '<u>ch</u>icken', '<u>ch</u>urch', '<u>ch</u>ores'], 0, '/k/', '/tʃ/'),
+          makeQ(2, ['o<u>c</u>ean', '<u>s</u>ure', '<u>s</u>ugar', '<u>s</u>un'], 3, '/s/', '/ʃ/'),
+          makeQ(3, ['wea<u>th</u>er', '<u>th</u>erefore', 'ear<u>th</u>quake', 'wi<u>th</u>'], 2, '/θ/', '/ð/'),
+          makeQ(4, ['<u>h</u>oney', '<u>h</u>onest', '<u>h</u>urry', '<u>h</u>armful'], 1, 'âm câm', '/h/'),
+          makeQ(5, ['com<u>b</u>', 'gam<u>b</u>le', 'plum<u>b</u>er', 'clim<u>b</u>'], 1, '/b/', 'âm câm'),
+          makeQ(6, ['<u>c</u>oncert', '<u>c</u>ulture', '<u>c</u>ircle', '<u>c</u>omfort'], 2, '/s/', '/k/'),
+          makeQ(7, ['bro<u>th</u>er', 'brea<u>th</u>', 'ei<u>th</u>er', 'clo<u>th</u>es'], 1, '/θ/', '/ð/'),
+          makeQ(8, ['rea<u>s</u>on', 're<u>s</u>ort', '<u>s</u>olution', 'poi<u>s</u>onous'], 2, '/s/', '/z/'),
+          makeQ(9, ['<u>ch</u>arity', 'heada<u>ch</u>e', 'wat<u>ch</u>ing', '<u>ch</u>ampion'], 1, '/k/', '/tʃ/'),
+          makeQ(10, ['<u>h</u>umor', '<u>h</u>our', '<u>h</u>istory', '<u>h</u>obby'], 1, 'âm câm', '/h/'),
+          makeQ(11, ['<u>c</u>ast', '<u>c</u>ite', '<u>c</u>old', '<u>c</u>up'], 1, '/s/', '/k/'),
+          makeQ(12, ['a<u>cc</u>ount', 'a<u>cc</u>ident', 'a<u>cc</u>ept', 'su<u>cc</u>eed'], 0, '/k/', '/ks/'),
+          makeQ(13, ['<u>g</u>ap', '<u>g</u>eneration', '<u>g</u>arden', 'pa<u>g</u>oda'], 1, '/dʒ/', '/ɡ/'),
+          makeQ(14, ['<u>h</u>urt', '<u>h</u>armless', '<u>h</u>our', '<u>h</u>ippo'], 2, 'âm câm', '/h/'),
+          makeQ(15, ['enou<u>gh</u>', 'tou<u>gh</u>', 'thou<u>gh</u>', 'lau<u>gh</u>'], 2, 'âm câm', '/f/'),
+          makeQ(16, ['<u>ch</u>ange', '<u>ch</u>ildren', '<u>ch</u>urch', 'ma<u>ch</u>ine'], 3, '/ʃ/', '/tʃ/'),
+          makeQ(17, ['enou<u>gh</u>', 'lau<u>gh</u>', 'tou<u>gh</u>', 'throu<u>gh</u>'], 3, 'âm câm', '/f/'),
+          makeQ(18, ['<u>l</u>ovely', 'wa<u>l</u>k', 'pi<u>l</u>ot', '<u>l</u>andscape'], 1, 'âm câm', '/l/'),
+          makeQ(19, ['ans<u>w</u>er', 's<u>w</u>eet', '<u>w</u>rong', '<u>w</u>hom'], 1, '/w/', 'âm câm'),
+          makeQ(20, ['<u>Ch</u>ristmas', 'stoma<u>ch</u>', 's<u>ch</u>ool', '<u>ch</u>allenge'], 3, '/tʃ/', '/k/'),
+          makeQ(21, ['<u>s</u>uitable', '<u>s</u>omeone', 'lei<u>s</u>ure', 'pa<u>s</u>ta'], 2, '/ʒ/', '/s/'),
+          makeQ(22, ['<u>th</u>ank', '<u>th</u>ose', 'ano<u>th</u>er', '<u>th</u>ough'], 0, '/θ/', '/ð/'),
+          makeQ(23, ['<u>c</u>ity', '<u>c</u>apital', 'twi<u>c</u>e', 'ex<u>c</u>ited'], 1, '/k/', '/s/'),
+          makeQ(24, ['<u>h</u>unter', '<u>h</u>ometown', '<u>h</u>ousework', '<u>h</u>onor'], 3, 'âm câm', '/h/'),
+          makeQ(25, ['dan<u>g</u>erous', '<u>g</u>enerous', 'Portu<u>g</u>al', 'lar<u>g</u>e'], 2, '/ɡ/', '/dʒ/'),
+          makeQ(26, ['o<u>f</u>', 'o<u>ff</u>-line', 'bu<u>ff</u>alo', '<u>f</u>an'], 0, '/v/', '/f/'),
+          makeQ(27, ['O<u>c</u>tober', '<u>c</u>entury', 'po<u>c</u>ket', '<u>c</u>lassmate'], 1, '/s/', '/k/'),
+          makeQ(28, ['pan<u>d</u>a', '<u>d</u>ecision', 'We<u>d</u>nesday', '<u>d</u>ining'], 2, 'âm câm', '/d/'),
+          makeQ(29, ['nor<u>th</u>ern', 'smoo<u>th</u>', 'wi<u>th</u>out', '<u>th</u>rough'], 3, '/θ/', '/ð/'),
+          makeQ(30, ['swit<u>ch</u>', 'stoma<u>ch</u>', 'laun<u>ch</u>', '<u>ch</u>ance'], 1, '/k/', '/tʃ/'),
+          makeQ(31, ['dan<u>g</u>er', 'an<u>g</u>er', 'ma<u>g</u>ical', '<u>g</u>eneral'], 1, '/ɡ/', '/dʒ/'),
+          makeQ(32, ['<u>wh</u>o', '<u>wh</u>ile', '<u>wh</u>y', '<u>wh</u>at'], 0, '/h/', '/w/'),
+          makeQ(33, ['s<u>c</u>issors', 'an<u>c</u>estor', 'mus<u>c</u>le', 's<u>c</u>enic'], 1, '/s/ (đọc rõ)', 'âm câm', 'Trong "ancestor", âm /s/ đứng sau /n/ đọc rõ, còn trong scissors, muscle, scenic chữ "c" sau "s" là câm.'),
+          makeQ(34, ['i<u>s</u>land', 'po<u>s</u>ter', '<u>s</u>eem', '<u>s</u>uitcase'], 0, 'âm câm', '/s/'),
+          makeQ(35, ['al<u>th</u>ough', '<u>th</u>reaten', 'au<u>th</u>ority', 'weal<u>th</u>y'], 0, '/ð/', '/θ/'),
+          makeQ(36, ['me<u>ch</u>anic', '<u>Ch</u>ristmas', '<u>ch</u>orus', '<u>ch</u>auffer'], 3, '/ʃ/', '/k/'),
+          makeQ(37, ['poi<u>s</u>on', 're<u>s</u>earch', 'mu<u>s</u>eum', 're<u>s</u>ident'], 1, '/s/', '/z/'),
+          makeQ(38, ['<u>c</u>ereal', '<u>c</u>entury', '<u>c</u>oworker', '<u>c</u>igarette'], 2, '/k/', '/s/'),
+          makeQ(39, ['ex<u>ch</u>ange', '<u>ch</u>ildren', 'tea<u>ch</u>er', 's<u>ch</u>ooling'], 3, '/k/', '/tʃ/'),
+          makeQ(40, ['sunba<u>th</u>e', '<u>th</u>eatre', 'wea<u>th</u>er', 'bro<u>th</u>er'], 1, '/θ/', '/ð/'),
+          makeQ(41, ['<u>c</u>inema', '<u>c</u>onstruct', '<u>c</u>amera', 'medi<u>c</u>al'], 0, '/s/', '/k/'),
+          makeQ(42, ['<u>d</u>octor', '<u>d</u>inner', 'pan<u>d</u>a', 'e<u>d</u>ucate'], 3, '/dʒ/', '/d/'),
+          makeQ(43, ['fes<u>t</u>ival', 'cul<u>t</u>ural', 'vir<u>t</u>ual', 'sculp<u>t</u>ure'], 0, '/t/', '/tʃ/'),
+          makeQ(44, ['<u>p</u>opular', 'recei<u>p</u>t', 'cou<u>p</u>le', '<u>p</u>ocket'], 1, 'âm câm', '/p/'),
+          makeQ(45, ['<u>ch</u>ampion', '<u>ch</u>aracter', 'approa<u>ch</u>', 'Mar<u>ch</u>'], 1, '/k/', '/tʃ/'),
+          makeQ(46, ['<u>s</u>ystem', 'hi<u>s</u>toric', 'bu<u>s</u>iness', 'land<u>s</u>cape'], 2, '/z/', '/s/'),
+          makeQ(47, ['<u>c</u>itadel', '<u>c</u>omplex', '<u>c</u>ontribute', '<u>c</u>andle'], 0, '/s/', '/k/'),
+          makeQ(48, ['i<u>r</u>on', 'laund<u>r</u>y', '<u>r</u>espect', 'c<u>r</u>eamy'], 0, 'âm câm (Anh-Anh)', '/r/'),
+          makeQ(49, ['<u>s</u>unshine', '<u>s</u>ugar', '<u>s</u>uper', '<u>s</u>pread'], 1, '/ʃ/', '/s/'),
+          makeQ(50, ['d<u>w</u>eller', 'cro<u>w</u>ded', '<u>w</u>orkshop', '<u>w</u>illing'], 1, 'âm câm (/aʊ/)', '/w/')
+        ]
+      },
+      {
+        id: 'ex3',
+        tabLabel: 'Ex 3: Tổng hợp',
+        title: 'Exercise 3: Tổng hợp (Mixed)',
+        desc: 'Mark the letter A, B, C or D to indicate the word whose underlined part is pronounced differently.',
+        questions: [
+          makeQ(1, ['ques<u>tion</u>', 'informa<u>tion</u>', 'atten<u>tion</u>', 'tui<u>tion</u>'], 0, '/tʃən/', '/ʃən/'),
+          makeQ(2, ['<u>h</u>eritage', '<u>h</u>owever', 'r<u>h</u>inoceros', 'per<u>h</u>aps'], 2, 'âm câm', '/h/'),
+          makeQ(3, ['celebra<u>t</u>e', 'tom<u>b</u>', 'brea<u>th</u>e', 'o<u>b</u>serve'], 0, '/t/', 'các âm khác', 'Ghi chú: Đáp án chuẩn theo bảng đáp án đã cập nhật là A.'),
+          makeQ(4, ['s<u>ch</u>olarship', '<u>ch</u>emical', 'ar<u>ch</u>itect', '<u>ch</u>opstick'], 3, '/tʃ/', '/k/'),
+          makeQ(5, ['typh<u>oo</u>n', 'bamb<u>oo</u>', 'bl<u>oo</u>dline', 'm<u>oo</u>ncake'], 2, '/ʌ/', '/uː/'),
+          makeQ(6, ['<u>ex</u>hibit', '<u>ex</u>ercise', '<u>ex</u>ample', '<u>ex</u>ist'], 1, '/eks/', '/ɪɡz/'),
+          makeQ(7, ['mem<u>o</u>ry', '<u>o</u>pinion', '<u>o</u>pening', 'p<u>o</u>lice'], 2, '/əʊ/', '/ə/'),
+          makeQ(8, ['ener<u>g</u>y', '<u>g</u>arage', '<u>g</u>uide', 'con<u>g</u>ratulate'], 0, '/dʒ/', '/ɡ/'),
+          makeQ(9, ['cr<u>a</u>ftsman', 'saf<u>a</u>ri', 'dep<u>a</u>rture', 'st<u>a</u>tion'], 3, '/eɪ/', '/ɑː/'),
+          makeQ(10, ['sl<u>i</u>ce', 'p<u>i</u>lot', 'l<u>i</u>terature', 'var<u>i</u>ety'], 2, '/ɪ/', '/aɪ/'),
+          makeQ(11, ['ex<u>ch</u>ange', 'para<u>ch</u>ute', 'bro<u>ch</u>ure', '<u>ch</u>ampagne'], 0, '/tʃ/', '/ʃ/'),
+          makeQ(12, ['opport<u>u</u>nity', 'r<u>u</u>in', 's<u>u</u>nglasses', 'poll<u>u</u>te'], 2, '/ʌ/', '/juː/ hoặc /uː/'),
+          makeQ(13, ['<u>c</u>yclist', '<u>c</u>yclone', '<u>c</u>ircus', '<u>c</u>apable'], 3, '/k/', '/s/'),
+          makeQ(14, ['s<u>o</u>lar', 'l<u>o</u>cal', 'l<u>o</u>ckdown', 'h<u>o</u>le'], 2, '/ɒ/', '/əʊ/'),
+          makeQ(15, ['determ<u>i</u>ne', 'n<u>i</u>neteen', 'sh<u>i</u>ne', 'onl<u>i</u>ne'], 0, '/ɪ/', '/aɪ/'),
+          makeQ(16, ['n<u>a</u>ture', 'n<u>a</u>tional', 'p<u>a</u>tient', 'loc<u>a</u>te'], 1, '/æ/', '/eɪ/'),
+          makeQ(17, ['n<u>a</u>tion', 'p<u>a</u>lace', 'n<u>a</u>tural', 'b<u>a</u>ckground'], 0, '/eɪ/', '/æ/'),
+          makeQ(18, ['reli<u>g</u>ious', 're<u>g</u>ion', '<u>g</u>eography', '<u>g</u>alaxy'], 3, '/ɡ/', '/dʒ/'),
+          makeQ(19, ['laun<u>ch</u>', '<u>ch</u>allenge', '<u>ch</u>ef', '<u>ch</u>ildhood'], 2, '/ʃ/', '/tʃ/'),
+          makeQ(20, ['h<u>i</u>storical', 'l<u>a</u>ndscape', 'bus<u>i</u>ness', 's<u>y</u>stem'], 1, '/æ/', '/ɪ/'),
+          makeQ(21, ['dr<u>u</u>m', 'm<u>u</u>seum', 'sc<u>u</u>lpture', 'c<u>u</u>ltural'], 1, '/juː/', '/ʌ/'),
+          makeQ(22, ['confid<u>e</u>nt', 'doubl<u>e</u>', '<u>e</u>ducation', 'd<u>e</u>sert'], 2, '/e/', '/ə/ hoặc /ɪ/'),
+          makeQ(23, ['pr<u>e</u>vent', 'exp<u>e</u>riment', 'athl<u>e</u>tics', 'rec<u>e</u>ptionist'], 0, '/ɪ/', '/e/'),
+          makeQ(24, ['<u>sc</u>oreboard', '<u>sc</u>issors', '<u>sc</u>ience', '<u>sc</u>enery'], 0, '/sk/', '/s/'),
+          makeQ(25, ['d<u>i</u>nosaur', 'res<u>i</u>gn', 'crocod<u>i</u>le', '<u>i</u>diom'], 3, '/ɪ/', '/aɪ/'),
+          makeQ(26, ['sugges<u>tion</u>', 'posi<u>tion</u>', 'emo<u>tion</u>', 'op<u>tion</u>'], 0, '/tʃən/', '/ʃən/'),
+          makeQ(27, ['biolog<u>y</u>', 'geograph<u>y</u>', 'occup<u>y</u>', 'alread<u>y</u>'], 2, '/aɪ/', '/i/'),
+          makeQ(28, ['p<u>o</u>st', 'h<u>o</u>st', 'c<u>o</u>st', 'm<u>o</u>st'], 2, '/ɒ/', '/əʊ/'),
+          makeQ(29, ['<u>e</u>ngine', 'p<u>e</u>nthouse', 'compl<u>e</u>te', '<u>e</u>nvelope'], 2, '/iː/', '/e/'),
+          makeQ(30, ['n<u>o</u>tebook', 'h<u>o</u>mework', 'c<u>o</u>ver', 'p<u>o</u>tato'], 2, '/ʌ/', '/əʊ/'),
+          makeQ(31, ['neph<u>ew</u>', 'dr<u>ew</u>', 'fl<u>ew</u>', 's<u>ew</u>age'], 0, '/juː/', '/uː/'),
+          makeQ(32, ['d<u>i</u>vide', 'd<u>i</u>scover', 'd<u>i</u>scipline', 'scuba-d<u>i</u>ving'], 3, '/aɪ/', '/ɪ/'),
+          makeQ(33, ['teen<u>age</u>', 'man<u>age</u>', 'lugg<u>age</u>', 'dam<u>age</u>'], 0, '/eɪdʒ/', '/ɪdʒ/'),
+          makeQ(34, ['p<u>a</u>rade', '<u>a</u>quatic', 'm<u>a</u>mmal', 'ch<u>a</u>mpion'], 0, '/ə/', '/æ/'),
+          makeQ(35, ['ann<u>ou</u>nce', 'c<u>ou</u>nter', 'danger<u>ou</u>s', 'pron<u>ou</u>nce'], 2, '/ə/', '/aʊ/'),
+          makeQ(36, ['pr<u>i</u>mary', 'compr<u>i</u>se', 'rel<u>i</u>gion', 'real<u>i</u>ze'], 2, '/ɪ/', '/aɪ/'),
+          makeQ(37, ['exp<u>e</u>rience', 'impr<u>e</u>ss', 'm<u>e</u>mory', 'm<u>e</u>ntion'], 0, '/ɪə/', '/e/'),
+          makeQ(38, ['c<u>u</u>ltural', 'sc<u>u</u>lpture', 'dr<u>u</u>m', 'm<u>u</u>seum'], 3, '/juː/', '/ʌ/'),
+          makeQ(39, ['c<u>o</u>nfident', 'c<u>o</u>nfirm', 'c<u>o</u>mmunity', 'c<u>o</u>ntrol'], 0, '/ɒ/', '/ə/'),
+          makeQ(40, ['<u>a</u>cademic', '<u>a</u>pply', '<u>a</u>mbition', '<u>a</u>nxious'], 3, '/æ/', '/ə/'),
+          makeQ(41, ['er<u>u</u>ption', '<u>u</u>pcoming', 'comp<u>u</u>lsory', 'poll<u>u</u>tion'], 3, '/uː/', '/ʌ/'),
+          makeQ(42, ['inn<u>o</u>vate', 'h<u>o</u>memade', 'dec<u>o</u>rate', 'sp<u>o</u>nsor'], 3, '/ɒ/', '/əʊ/'),
+          makeQ(43, ['t<u>u</u>rtle', 'b<u>u</u>rden', 'p<u>u</u>rity', 'c<u>u</u>rtain'], 2, '/jʊə/', '/ɜː/'),
+          makeQ(44, ['m<u>e</u>dicine', 'm<u>e</u>dium', 'th<u>e</u>me', 'extr<u>e</u>me'], 0, '/e/', '/iː/'),
+          makeQ(45, ['vill<u>age</u>', 'marri<u>age</u>', 'teen<u>age</u>', 'im<u>age</u>'], 2, '/eɪdʒ/', '/ɪdʒ/'),
+          makeQ(46, ['<u>s</u>cuba-diving', 'pre<u>s</u>erve', 'di<u>s</u>agree', 'sugge<u>s</u>tion'], 1, '/z/', '/s/'),
+          makeQ(47, ['exp<u>e</u>ct', 'perf<u>e</u>ct', 'veg<u>e</u>table', 'refr<u>e</u>sh'], 2, '/ə/', '/e/'),
+          makeQ(48, ['eara<u>ch</u>e', 'ar<u>ch</u>itect', '<u>ch</u>apter', '<u>ch</u>emical'], 2, '/tʃ/', '/k/'),
+          makeQ(49, ['autum<u>n</u>', '<u>n</u>omadic', 'co<u>n</u>serve', 'ce<u>n</u>tral'], 0, 'âm câm', '/n/'),
+          makeQ(50, ['a<u>l</u>phabet', 'te<u>l</u>ephone', 'sa<u>l</u>mon', '<u>l</u>eisure'], 2, 'âm câm', '/l/')
+        ]
+      },
+      {
+        id: 'ex4',
+        tabLabel: 'Ex 4: Đuôi -s/-es',
+        title: 'Exercise 4: Đuôi -s / -es',
+        desc: 'Quy tắc: /ɪz/ (sau /s, z, ʃ, tʃ, dʒ, ʒ/), /s/ (sau âm vô thanh /p, t, k, f, θ/), /z/ (các âm hữu thanh còn lại và nguyên âm).',
+        questions: [
+          makeQ(1, ['walk<u>s</u>', 'cup<u>s</u>', 'student<u>s</u>', 'pen<u>s</u>'], 3, '/z/', '/s/'),
+          makeQ(2, ['hand<u>s</u>', 'orang<u>es</u>', 'hammer<u>s</u>', 'key<u>s</u>'], 1, '/ɪz/', '/z/'),
+          makeQ(3, ['type<u>s</u>', 'roof<u>s</u>', 'leave<u>s</u>', 'knock<u>s</u>'], 2, '/z/', '/s/'),
+          makeQ(4, ['stool<u>s</u>', 'cup<u>s</u>', 'draw<u>s</u>', 'learn<u>s</u>'], 1, '/s/', '/z/'),
+          makeQ(5, ['bridg<u>es</u>', 'teach<u>es</u>', 'receiv<u>es</u>', 'finish<u>es</u>'], 2, '/z/', '/ɪz/'),
+          makeQ(6, ['kniv<u>es</u>', 'claus<u>es</u>', 'hous<u>es</u>', 'chan<u>ges</u>'], 0, '/z/', '/ɪz/'),
+          makeQ(7, ['question<u>s</u>', 'box<u>es</u>', 'wear<u>s</u>', 'banana<u>s</u>'], 1, '/ɪz/', '/z/'),
+          makeQ(8, ['agree<u>s</u>', 'copie<u>s</u>', 'stop<u>s</u>', 'hear<u>s</u>'], 2, '/s/', '/z/'),
+          makeQ(9, ['listen<u>s</u>', 'protect<u>s</u>', 'enjoy<u>s</u>', 'install<u>s</u>'], 1, '/s/', '/z/'),
+          makeQ(10, ['area<u>s</u>', 'bottle<u>s</u>', 'qualitie<u>s</u>', 'envelop<u>s</u>'], 3, '/s/', '/z/'),
+          makeQ(11, ['channel<u>s</u>', 'armchair<u>s</u>', 'laugh<u>s</u>', 'clothe<u>s</u>'], 2, '/s/', '/z/'),
+          makeQ(12, ['hous<u>es</u>', 'plac<u>es</u>', 'hat<u>es</u>', 'brush<u>es</u>'], 2, '/s/', '/ɪz/'),
+          makeQ(13, ['responsibilitie<u>s</u>', 'value<u>s</u>', 'wave<u>s</u>', 'orang<u>es</u>'], 3, '/ɪz/', '/z/'),
+          makeQ(14, ['believ<u>es</u>', 'destroy<u>s</u>', 'pollut<u>es</u>', 'decid<u>es</u>'], 2, '/s/', '/z/'),
+          makeQ(15, ['program<u>s</u>', 'celebritie<u>s</u>', 'servic<u>es</u>', 'studie<u>s</u>'], 2, '/ɪz/', '/z/'),
+          makeQ(16, ['complaint<u>s</u>', 'preserv<u>es</u>', 'conserv<u>es</u>', 'depend<u>s</u>'], 0, '/s/', '/z/'),
+          makeQ(17, ['hospital<u>s</u>', 'cinema<u>s</u>', 'question<u>s</u>', 'prevent<u>s</u>'], 3, '/s/', '/z/'),
+          makeQ(18, ['computer<u>s</u>', 'blanket<u>s</u>', 'cupboard<u>s</u>', 'mirror<u>s</u>'], 1, '/s/', '/z/'),
+          makeQ(19, ['allow<u>s</u>', 'sleep<u>s</u>', 'month<u>s</u>', 'backpack<u>s</u>'], 0, '/z/', '/s/'),
+          makeQ(20, ['glass<u>es</u>', 'keyboard<u>s</u>', 'camera<u>s</u>', 'citie<u>s</u>'], 0, '/ɪz/', '/z/'),
+          makeQ(21, ['foreigner<u>s</u>', 'material<u>s</u>', 'desktop<u>s</u>', 'tissue<u>s</u>'], 2, '/s/', '/z/'),
+          makeQ(22, ['poison<u>s</u>', 'dish<u>es</u>', 'camera<u>s</u>', 'plan<u>s</u>'], 1, '/ɪz/', '/z/'),
+          makeQ(23, ['stick<u>s</u>', 'plant<u>s</u>', 'mask<u>s</u>', 'box<u>es</u>'], 3, '/ɪz/', '/s/'),
+          makeQ(24, ['kettle<u>s</u>', 'telephone<u>s</u>', 'door<u>s</u>', 'parent<u>s</u>'], 3, '/s/', '/z/'),
+          makeQ(25, ['respons<u>es</u>', 'exampl<u>es</u>', 'flash<u>es</u>', 'practic<u>es</u>'], 1, '/z/', '/ɪz/'),
+          makeQ(26, ['title<u>s</u>', 'photograph<u>s</u>', 'camel<u>s</u>', 'potato<u>es</u>'], 1, '/s/', '/z/'),
+          makeQ(27, ['concern<u>s</u>', 'effect<u>s</u>', 'dryer<u>s</u>', 'clothe<u>s</u>'], 1, '/s/', '/z/'),
+          makeQ(28, ['hous<u>es</u>', 'chan<u>ges</u>', 'priz<u>es</u>', 'glov<u>es</u>'], 3, '/z/', '/ɪz/'),
+          makeQ(29, ['myth<u>s</u>', 'ancestor<u>s</u>', 'cliff<u>s</u>', 'worship<u>s</u>'], 1, '/z/', '/s/'),
+          makeQ(30, ['edg<u>es</u>', 'wash<u>es</u>', 'catch<u>es</u>', 'wip<u>es</u>'], 3, '/s/', '/ɪz/'),
+          makeQ(31, ['biscuit<u>s</u>', 'magazine<u>s</u>', 'vegetable<u>s</u>', 'bedroom<u>s</u>'], 0, '/s/', '/z/'),
+          makeQ(32, ['subscrib<u>es</u>', 'describ<u>es</u>', 'marker<u>s</u>', 'hors<u>es</u>'], 3, '/ɪz/', '/z/'),
+          makeQ(33, ['bottle<u>s</u>', 'campaign<u>s</u>', 'ros<u>es</u>', 'pillow<u>s</u>'], 2, '/ɪz/', '/z/'),
+          makeQ(34, ['photograph<u>s</u>', 'attack<u>s</u>', 'region<u>s</u>', 'satellit<u>es</u>'], 2, '/z/', '/s/'),
+          makeQ(35, ['coach<u>es</u>', 'dish<u>es</u>', 'believ<u>es</u>', 'grass<u>es</u>'], 2, '/z/', '/ɪz/'),
+          makeQ(36, ['parent<u>s</u>', 'weekend<u>s</u>', 'feeling<u>s</u>', 'mother<u>s</u>'], 0, '/s/', '/z/'),
+          makeQ(37, ['exist<u>s</u>', 'climb<u>s</u>', 'warn<u>s</u>', 'liv<u>es</u>'], 0, '/s/', '/z/'),
+          makeQ(38, ['carriag<u>es</u>', 'whistl<u>es</u>', 'program<u>s</u>', 'costum<u>es</u>'], 0, '/ɪz/', '/z/'),
+          makeQ(39, ['mosquito<u>es</u>', 'crossword<u>s</u>', 'speci<u>es</u>', 'accident<u>s</u>'], 3, '/s/', '/z/'),
+          makeQ(40, ['uniform<u>s</u>', 'classmate<u>s</u>', 'desktop<u>s</u>', 'lamppost<u>s</u>'], 0, '/z/', '/s/'),
+          makeQ(41, ['individual<u>s</u>', 'reliev<u>es</u>', 'household<u>s</u>', 'satellit<u>es</u>'], 3, '/s/', '/z/'),
+          makeQ(42, ['seri<u>es</u>', 'headquarter<u>s</u>', 'snack<u>s</u>', 'historian<u>s</u>'], 2, '/s/', '/z/'),
+          makeQ(43, ['resourc<u>es</u>', 'stag<u>es</u>', 'preserv<u>es</u>', 'focus<u>es</u>'], 2, '/z/', '/ɪz/'),
+          makeQ(44, ['shoot<u>s</u>', 'ground<u>s</u>', 'concentrat<u>es</u>', 'forest<u>s</u>'], 1, '/z/', '/s/'),
+          makeQ(45, ['practic<u>es</u>', 'tabl<u>es</u>', 'revis<u>es</u>', 'possess<u>es</u>'], 1, '/z/', '/ɪz/'),
+          makeQ(46, ['neighbor<u>s</u>', 'friend<u>s</u>', 'photograph<u>s</u>', 'relativ<u>es</u>'], 2, '/s/', '/z/'),
+          makeQ(47, ['involv<u>es</u>', 'believ<u>es</u>', 'suggest<u>s</u>', 'steal<u>s</u>'], 2, '/s/', '/z/'),
+          makeQ(48, ['equal<u>s</u>', 'attend<u>s</u>', 'desert<u>s</u>', 'surviv<u>es</u>'], 2, '/s/', '/z/'),
+          makeQ(49, ['cough<u>s</u>', 'plough<u>s</u>', 'travel<u>s</u>', 'happen<u>s</u>'], 0, '/s/', '/z/'),
+          makeQ(50, ['threaten<u>s</u>', 'answer<u>s</u>', 'promis<u>es</u>', 'mirror<u>s</u>'], 2, '/ɪz/', '/z/')
+        ]
+      },
+      {
+        id: 'ex5',
+        tabLabel: 'Ex 5: Đuôi -ed',
+        title: 'Exercise 5: Đuôi -ed',
+        desc: 'Quy tắc: /ɪd/ (sau /t, d/ hoặc tính từ đặc biệt như wicked, sacred, beloved...), /t/ (sau /p, k, f, s, ʃ, tʃ/), /d/ (các âm hữu thanh còn lại và nguyên âm).',
+        questions: [
+          makeQ(1, ['open<u>ed</u>', 'want<u>ed</u>', 'show<u>ed</u>', 'pull<u>ed</u>'], 1, '/ɪd/', '/d/'),
+          makeQ(2, ['visit<u>ed</u>', 'studi<u>ed</u>', 'rain<u>ed</u>', 'lov<u>es</u>'], 0, '/ɪd/', '/d/ và /z/', 'Lưu ý: trong đề bài gốc đáp án D là "loves" (/z/), còn B, C là /d/.'),
+          makeQ(3, ['pray<u>ed</u>', 'jump<u>ed</u>', 'behav<u>ed</u>', 'robb<u>ed</u>'], 1, '/t/', '/d/'),
+          makeQ(4, ['pleas<u>ed</u>', 'help<u>ed</u>', 'fac<u>ed</u>', 'smok<u>ed</u>'], 0, '/d/', '/t/'),
+          makeQ(5, ['clean<u>ed</u>', 'attend<u>ed</u>', 'visit<u>ed</u>', 'start<u>ed</u>'], 0, '/d/', '/ɪd/'),
+          makeQ(6, ['paint<u>ed</u>', 'provid<u>ed</u>', 'land<u>ed</u>', 'equipp<u>ed</u>'], 3, '/t/', '/ɪd/'),
+          makeQ(7, ['typ<u>ed</u>', 'push<u>ed</u>', 'cook<u>ed</u>', 'urg<u>ed</u>'], 3, '/d/', '/t/'),
+          makeQ(8, ['fish<u>ed</u>', 'clear<u>ed</u>', 'allow<u>ed</u>', 'stay<u>ed</u>'], 0, '/t/', '/d/'),
+          makeQ(9, ['cough<u>ed</u>', 'cook<u>ed</u>', 'melt<u>ed</u>', 'mix<u>ed</u>'], 2, '/ɪd/', '/t/'),
+          makeQ(10, ['need<u>ed</u>', 'book<u>ed</u>', 'stopp<u>ed</u>', 'wash<u>ed</u>'], 0, '/ɪd/', '/t/'),
+          makeQ(11, ['scream<u>ed</u>', 'pleas<u>ed</u>', 'delight<u>ed</u>', 'discover<u>ed</u>'], 2, '/ɪd/', '/d/'),
+          makeQ(12, ['admitt<u>ed</u>', 'contribut<u>ed</u>', 'introduc<u>ed</u>', 'decid<u>ed</u>'], 2, '/t/', '/ɪd/'),
+          makeQ(13, ['involv<u>ed</u>', 'believ<u>ed</u>', 'prais<u>ed</u>', 'lock<u>ed</u>'], 3, '/t/', '/d/'),
+          makeQ(14, ['deliver<u>ed</u>', 'cherish<u>ed</u>', 'receiv<u>ed</u>', 'answer<u>ed</u>'], 1, '/t/', '/d/'),
+          makeQ(15, ['remov<u>ed</u>', 'wash<u>ed</u>', 'hop<u>ed</u>', 'miss<u>ed</u>'], 0, '/d/', '/t/'),
+          makeQ(16, ['wick<u>ed</u>', 'polish<u>ed</u>', 'stopp<u>ed</u>', 'laugh<u>ed</u>'], 0, '/ɪd/', '/t/', 'Tính từ đặc biệt: "wicked" đọc là /ˈwɪkɪd/.'),
+          makeQ(17, ['caus<u>ed</u>', 'examin<u>ed</u>', 'operat<u>ed</u>', 'advis<u>ed</u>'], 2, '/ɪd/', '/d/'),
+          makeQ(18, ['discover<u>ed</u>', 'request<u>ed</u>', 'receiv<u>ed</u>', 'answer<u>ed</u>'], 1, '/ɪd/', '/d/'),
+          makeQ(19, ['scream<u>ed</u>', 'cover<u>ed</u>', 'shout<u>ed</u>', 'earn<u>ed</u>'], 2, '/ɪd/', '/d/'),
+          makeQ(20, ['travel<u>ed</u>', 'cough<u>ed</u>', 'finish<u>ed</u>', 'sentenc<u>ed</u>'], 0, '/d/', '/t/'),
+          makeQ(21, ['compar<u>ed</u>', 'compet<u>ed</u>', 'command<u>ed</u>', 'belov<u>ed</u>'], 0, '/d/', '/ɪd/', 'Tính từ đặc biệt: "beloved" đọc là /bɪˈlʌvɪd/.'),
+          makeQ(22, ['describ<u>ed</u>', 'argu<u>ed</u>', 'occurr<u>ed</u>', 'exist<u>ed</u>'], 3, '/ɪd/', '/d/'),
+          makeQ(23, ['found<u>ed</u>', 'recommend<u>ed</u>', 'hatr<u>ed</u>', 'announc<u>ed</u>'], 3, '/t/', '/ɪd/'),
+          makeQ(24, ['regrett<u>ed</u>', 'appli<u>ed</u>', 'decid<u>ed</u>', 'post<u>ed</u>'], 1, '/d/', '/ɪd/'),
+          makeQ(25, ['marri<u>ed</u>', 'enjoy<u>ed</u>', 'relax<u>ed</u>', 'explor<u>ed</u>'], 2, '/t/', '/d/'),
+          makeQ(26, ['climb<u>ed</u>', 'improv<u>ed</u>', 'preferr<u>ed</u>', 'remix<u>ed</u>'], 3, '/t/', '/d/'),
+          makeQ(27, ['balanc<u>ed</u>', 'edit<u>ed</u>', 'polish<u>ed</u>', 'camp<u>ed</u>'], 1, '/ɪd/', '/t/'),
+          makeQ(28, ['graph<u>ed</u>', 'mend<u>ed</u>', 'attack<u>ed</u>', 'switch<u>ed</u>'], 1, '/ɪd/', '/t/'),
+          makeQ(29, ['attend<u>ed</u>', 'interest<u>ed</u>', 'record<u>ed</u>', 'search<u>ed</u>'], 3, '/t/', '/ɪd/'),
+          makeQ(30, ['fail<u>ed</u>', 'cough<u>ed</u>', 'dump<u>ed</u>', 'autograph<u>ed</u>'], 0, '/d/', '/t/'),
+          makeQ(31, ['apologiz<u>ed</u>', 'sacr<u>ed</u>', 'attract<u>ed</u>', 'blind<u>ed</u>'], 0, '/d/', '/ɪd/', 'Tính từ đặc biệt: "sacred" đọc là /ˈseɪkrɪd/.'),
+          makeQ(32, ['includ<u>ed</u>', 'entertain<u>ed</u>', 'strengthen<u>ed</u>', 'deserv<u>ed</u>'], 0, '/ɪd/', '/d/'),
+          makeQ(33, ['apologiz<u>ed</u>', 'sacr<u>ed</u>', 'attract<u>ed</u>', 'blind<u>ed</u>'], 0, '/d/', '/ɪd/', 'Tính từ đặc biệt: "sacred" đọc là /ˈseɪkrɪd/.'),
+          makeQ(34, ['practic<u>ed</u>', 'escap<u>ed</u>', 'follow<u>ed</u>', 'sacrific<u>ed</u>'], 2, '/d/', '/t/'),
+          makeQ(35, ['involv<u>ed</u>', 'threaten<u>ed</u>', 'realiz<u>ed</u>', 'attend<u>ed</u>'], 3, '/ɪd/', '/d/'),
+          makeQ(36, ['propos<u>ed</u>', 'approv<u>ed</u>', 'brush<u>ed</u>', 'advertis<u>ed</u>'], 2, '/t/', '/d/'),
+          makeQ(37, ['imagin<u>ed</u>', 'broaden<u>ed</u>', 'object<u>ed</u>', 'organiz<u>ed</u>'], 2, '/ɪd/', '/d/'),
+          makeQ(38, ['dedicat<u>ed</u>', 'contribut<u>ed</u>', 'complain<u>ed</u>', 'provid<u>ed</u>'], 2, '/d/', '/ɪd/'),
+          makeQ(39, ['annoy<u>ed</u>', 'repair<u>ed</u>', 'watch<u>ed</u>', 'remember<u>ed</u>'], 2, '/t/', '/d/'),
+          makeQ(40, ['pleas<u>ed</u>', 'eras<u>ed</u>', 'increas<u>ed</u>', 'amus<u>ed</u>'], 2, '/t/', '/d/'),
+          makeQ(41, ['behav<u>ed</u>', 'display<u>ed</u>', 'install<u>ed</u>', 'approach<u>ed</u>'], 3, '/t/', '/d/'),
+          makeQ(42, ['suppos<u>ed</u>', 'suggest<u>ed</u>', 'provid<u>ed</u>', 'devot<u>ed</u>'], 0, '/d/', '/ɪd/'),
+          makeQ(43, ['endanger<u>ed</u>', 'impli<u>ed</u>', 'sentenc<u>ed</u>', 'struggl<u>ed</u>'], 2, '/t/', '/d/'),
+          makeQ(44, ['apologiz<u>ed</u>', 'caus<u>ed</u>', 'express<u>ed</u>', 'enabl<u>ed</u>'], 2, '/t/', '/d/'),
+          makeQ(45, ['introduc<u>ed</u>', 'demand<u>ed</u>', 'test<u>ed</u>', 'decid<u>ed</u>'], 0, '/t/', '/ɪd/'),
+          makeQ(46, ['download<u>ed</u>', 'access<u>ed</u>', 'match<u>ed</u>', 'telegraph<u>ed</u>'], 0, '/ɪd/', '/t/'),
+          makeQ(47, ['referr<u>ed</u>', 'review<u>ed</u>', 'succeed<u>ed</u>', 'studi<u>ed</u>'], 2, '/ɪd/', '/d/'),
+          makeQ(48, ['arriv<u>ed</u>', 'believ<u>ed</u>', 'receiv<u>ed</u>', 'hop<u>ed</u>'], 3, '/t/', '/d/'),
+          makeQ(49, ['imagin<u>ed</u>', 'releas<u>ed</u>', 'rain<u>ed</u>', 'follow<u>ed</u>'], 1, '/t/', '/d/'),
+          makeQ(50, ['deliver<u>ed</u>', 'organiz<u>ed</u>', 'replac<u>ed</u>', 'obey<u>ed</u>'], 2, '/t/', '/d/')
+        ]
+      }
+    ];
+
+    // App State
+    let currentExIndex = 0; // 0..4 for exercises, -1 for teacher dashboard
+    let currentFilter = 'all'; // all | unanswered | wrong
+    const userAnswers = {}; // key: `${exId}_${num}` -> optionIndex (0..3)
+    window.allSubmissions = [];
+    let lastZaloSummary = '';
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // Speech Synthesis
+    function speakWord(text, triggerEl) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const lang = document.getElementById('voice-select').value || 'en-US';
+      utter.lang = lang;
+      utter.rate = 0.85;
+      utter.pitch = 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find(v => v.lang.toLowerCase() === lang.toLowerCase()) ||
+                    voices.find(v => v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+      if (match) utter.voice = match;
+
+      // Clear previous speaking highlights
+      document.querySelectorAll('.word-speaking, .speaker-active').forEach(el => {
+        el.classList.remove('word-speaking', 'speaker-active', 'bg-sky-200', 'scale-110');
+      });
+
+      const optionCard = triggerEl ? triggerEl.closest('[data-option-card]') : null;
+      const wordEl = optionCard ? optionCard.querySelector('.clickable-word') : null;
+      const speakerEl = optionCard ? optionCard.querySelector('.speaker-btn') : null;
+
+      if (wordEl) wordEl.classList.add('word-speaking');
+      if (speakerEl) speakerEl.classList.add('bg-sky-200', 'scale-110', 'speaker-active');
+
+      const clearHighlight = () => {
+        if (wordEl) wordEl.classList.remove('word-speaking');
+        if (speakerEl) speakerEl.classList.remove('bg-sky-200', 'scale-110', 'speaker-active');
+      };
+      utter.onend = clearHighlight;
+      utter.onerror = clearHighlight;
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Render Tabs
+    function renderTabs() {
+      const container = document.getElementById('tabs-container');
+      const exTabs = EXERCISES.map((ex, idx) => {
+        const isActive = idx === currentExIndex;
+        const doneCount = ex.questions.filter(q => userAnswers[`${ex.id}_${q.num}`] !== undefined).length;
+        return `
+          <button
+            onclick="switchExercise(${idx})"
+            class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 border ${
+              isActive
+                ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-sky-50 hover:text-sky-700'
+            }"
+          >
+            <span>${ex.tabLabel}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-md ${isActive ? 'bg-white/20 text-white' : 'bg-white text-slate-500'}">
+              ${doneCount}/50
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const isTeacher = currentExIndex === -1;
+      const teacherTab = `
+        <button
+          onclick="switchToTeacher()"
+          class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 border ${
+            isTeacher
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+              : 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'
+          }"
+        >
+          <span>📊</span>
+          <span>Dành cho GV</span>
+        </button>
+      `;
+
+      container.innerHTML = exTabs + teacherTab;
+    }
+
+    // Update Stats
+    function updateStats() {
+      if (currentExIndex === -1) return;
+      const ex = EXERCISES[currentExIndex];
+      let done = 0, correct = 0, wrong = 0;
+      ex.questions.forEach(q => {
+        const ans = userAnswers[`${ex.id}_${q.num}`];
+        if (ans !== undefined) {
+          done++;
+          if (ans === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      const score = done === 0 ? 0 : Math.round((correct / done) * 100);
+      document.getElementById('stat-done').textContent = done;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+      document.getElementById('stat-score').textContent = `${score}%`;
+      document.getElementById('progress-bar').style.width = `${(done / ex.questions.length) * 100}%`;
+    }
+
+    // Render Questions
+    function renderQuestions() {
+      if (currentExIndex === -1) return;
+      const ex = EXERCISES[currentExIndex];
+      document.getElementById('section-title').textContent = ex.title;
+      document.getElementById('section-desc').textContent = ex.desc;
+
+      const container = document.getElementById('questions-container');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = ex.questions.filter(q => {
+        const ans = userAnswers[`${ex.id}_${q.num}`];
+        if (currentFilter === 'unanswered') return ans === undefined;
+        if (currentFilter === 'wrong') return ans !== undefined && ans !== q.answer;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered.map(q => {
+        const key = `${ex.id}_${q.num}`;
+        const userAns = userAnswers[key];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        const optionsHTML = q.options.map((optHtml, i) => {
+          const plainWord = stripTags(optHtml).replace(/'/g, "\\'");
+          let cardClass = 'bg-slate-50 border-slate-200 hover:border-sky-300 hover:bg-sky-50/50 cursor-pointer';
+          let badgeClass = 'bg-white text-slate-600 border-slate-300';
+
+          if (isAnswered) {
+            if (i === q.answer) {
+              cardClass = 'bg-green-50 border-green-500 ring-1 ring-green-400 option-correct';
+              badgeClass = 'bg-green-600 text-white border-green-600';
+            } else if (i === userAns) {
+              cardClass = 'bg-red-50 border-red-400 ring-1 ring-red-300 option-wrong';
+              badgeClass = 'bg-red-500 text-white border-red-500';
+            } else {
+              cardClass = 'bg-slate-50/60 border-slate-200 opacity-75';
+            }
+          }
+
+          return `
+            <div
+              data-option-card
+              onclick="selectAnswer('${ex.id}', ${q.num}, ${i})"
+              class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border transition select-none ${cardClass}"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 ${badgeClass}">
+                  ${LETTERS[i]}
+                </span>
+                <span
+                  title="Bấm để nghe phát âm"
+                  onclick="event.stopPropagation(); speakWord('${plainWord}', this)"
+                  class="target-word clickable-word text-sm sm:text-base text-slate-800 truncate"
+                >${optHtml}</span>
+              </div>
+              <button
+                type="button"
+                title="Nghe phát âm"
+                onclick="event.stopPropagation(); speakWord('${plainWord}', this)"
+                class="speaker-btn shrink-0 w-8 h-8 rounded-full bg-white border border-slate-200 hover:bg-sky-100 hover:border-sky-300 flex items-center justify-center text-sm shadow-sm transition"
+              >
+                🔊
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        let explanationHTML = '';
+        if (isAnswered) {
+          const ipaList = q.options.map((optHtml, i) => {
+            const ipa = i === q.answer ? q.diffSound : q.commonSound;
+            const highlight = i === q.answer ? 'text-green-700 font-bold' : 'text-slate-600';
+            return `
+              <div class="bg-white/80 rounded-lg px-2.5 py-1.5 border ${i === q.answer ? 'border-green-300' : 'border-slate-200'}">
+                <span class="font-bold text-slate-700">${LETTERS[i]}.</span>
+                <span class="target-word">${optHtml}</span>:
+                <span class="${highlight} font-mono text-xs sm:text-sm">${ipa}</span>
+              </div>
+            `;
+          }).join('');
+
+          explanationHTML = `
+            <div class="mt-4 p-3.5 sm:p-4 rounded-xl border fade-in ${
+              isCorrect ? 'bg-green-50/90 border-green-200' : 'bg-red-50/90 border-red-200'
+            }">
+              <div class="flex items-center gap-2 font-bold text-sm mb-2 ${isCorrect ? 'text-green-800' : 'text-red-800'}">
+                <span>${isCorrect ? '✅ Chính xác!' : '❌ Chưa chính xác!'}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${isCorrect ? 'bg-green-200/70 text-green-900' : 'bg-red-200/70 text-red-900'}">
+                  Đáp án đúng: ${LETTERS[q.answer]}
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs sm:text-sm mb-2.5">
+                ${ipaList}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong>Giải thích:</strong> Đáp án <strong>${LETTERS[q.answer]}</strong> (<span class="target-word">${q.options[q.answer]}</span>) có phần gạch chân phát âm là <strong class="font-mono text-sky-700">${q.diffSound}</strong>, trong khi các đáp án còn lại phát âm là <strong class="font-mono text-slate-800">${q.commonSound}</strong>.
+                ${q.note ? `<br><span class="text-amber-700 font-medium mt-1 inline-block">💡 ${q.note}</span>` : ''}
+              </p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm hover:shadow transition" id="q-${ex.id}-${q.num}">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center bg-sky-100 text-sky-800 text-xs font-bold px-2.5 py-1 rounded-lg">
+                  Câu ${q.num}
+                </span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+              ${optionsHTML}
+            </div>
+            ${explanationHTML}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Navigation Actions
+    function switchExercise(idx) {
+      currentExIndex = idx;
+      document.getElementById('exercise-view').classList.remove('hidden');
+      document.getElementById('exercise-toolbar').classList.remove('hidden');
+      document.getElementById('teacher-view').classList.add('hidden');
+      renderTabs();
+      updateStats();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchToTeacher() {
+      currentExIndex = -1;
+      document.getElementById('exercise-view').classList.add('hidden');
+      document.getElementById('exercise-toolbar').classList.add('hidden');
+      document.getElementById('teacher-view').classList.remove('hidden');
+      renderTabs();
+      renderTeacherTable();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectAnswer(exId, num, optionIndex) {
+      userAnswers[`${exId}_${num}`] = optionIndex;
+      renderTabs();
+      updateStats();
+      renderQuestions();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'filter-btn px-2.5 py-1 rounded-md bg-white text-sky-700 shadow-sm transition';
+        } else {
+          btn.className = 'filter-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+      renderQuestions();
+    }
+
+    // Submit Result to Cloud + Show Confirmation Modal
+    async function submitResult() {
+      const nameInput = document.getElementById('student-name');
+      const classInput = document.getElementById('student-class');
+      const msgEl = document.getElementById('submit-inline-msg');
+      const studentName = nameInput.value.trim();
+      const studentClass = classInput.value.trim() || 'Chưa ghi';
+
+      if (!studentName) {
+        msgEl.textContent = '⚠️ Em vui lòng nhập Họ và tên trước khi nộp bài nhé!';
+        msgEl.className = 'mt-2 text-xs font-semibold text-red-600 block';
+        nameInput.focus();
+        nameInput.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+        setTimeout(() => nameInput.classList.remove('border-red-500', 'ring-2', 'ring-red-200'), 2500);
+        return;
+      }
+
+      const exIdx = currentExIndex === -1 ? 0 : currentExIndex;
+      const ex = EXERCISES[exIdx];
+      let answeredCount = 0;
+      let correctCount = 0;
+      const wrongItems = [];
+
+      ex.questions.forEach(q => {
+        const ans = userAnswers[`${ex.id}_${q.num}`];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (ans === q.answer) correctCount++;
+          else wrongItems.push(q.num);
+        }
+      });
+
+      if (answeredCount === 0) {
+        msgEl.textContent = `⚠️ Em chưa làm câu nào trong ${ex.tabLabel}. Hãy chọn ít nhất 1 câu trước khi nộp nhé!`;
+        msgEl.className = 'mt-2 text-xs font-semibold text-amber-700 block';
+        return;
+      }
+
+      msgEl.classList.add('hidden');
+      const totalQuestions = ex.questions.length;
+      const percentage = Math.round((correctCount / totalQuestions) * 100);
+      const score10 = Number(((correctCount / totalQuestions) * 10).toFixed(1));
+      const now = Date.now();
+      const timeStr = new Date(now).toLocaleString('vi-VN');
+
+      const record = {
+        studentName,
+        studentClass,
+        part: ex.tabLabel,
+        answeredCount,
+        correctCount,
+        totalQuestions,
+        score10,
+        percentage,
+        wrongItems,
+        submittedAt: now,
+        timeStr
+      };
+
+      const btn = document.getElementById('btn-submit-result');
+      const origHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span><span>Đang gửi...</span>';
+
+      try {
+        await window.saveSubmissionToCloud(record);
+
+        // Prepare Zalo summary
+        lastZaloSummary =
+          `KẾT QUẢ BÀI TẬP PHÁT ÂM\n` +
+          `• Học sinh: ${studentName}\n` +
+          `• Lớp: ${studentClass}\n` +
+          `• Phần làm: ${ex.tabLabel}\n` +
+          `• Đã làm: ${answeredCount}/${totalQuestions} câu\n` +
+          `• Số câu đúng: ${correctCount}/${totalQuestions} (${percentage}%)\n` +
+          `• Điểm: ${score10}/10\n` +
+          `• Các câu sai: ${wrongItems.length ? wrongItems.join(', ') : 'Không có'}\n` +
+          `• Thời gian nộp: ${timeStr}`;
+
+        document.getElementById('submit-summary-box').innerHTML = `
+          <div><span class="text-slate-500">Học sinh:</span> <strong class="text-slate-800">${studentName}</strong> (${studentClass})</div>
+          <div><span class="text-slate-500">Phần làm:</span> <strong class="text-sky-700">${ex.tabLabel}</strong></div>
+          <div><span class="text-slate-500">Số câu đúng:</span> <strong class="text-emerald-700">${correctCount}/${totalQuestions}</strong> (đã làm ${answeredCount} câu)</div>
+          <div><span class="text-slate-500">Điểm số:</span> <strong class="text-lg text-emerald-700">${score10}/10</strong> (${percentage}%)</div>
+          <div><span class="text-slate-500">Câu sai:</span> <span class="text-red-600 font-medium">${wrongItems.length ? wrongItems.join(', ') : 'Không có'}</span></div>
+        `;
+        document.getElementById('copy-feedback').classList.add('hidden');
+        document.getElementById('submit-modal').classList.remove('hidden');
+      } catch (e) {
+        console.error(e);
+        msgEl.textContent = '❌ Có lỗi khi gửi kết quả, em thử lại nhé!';
+        msgEl.className = 'mt-2 text-xs font-semibold text-red-600 block';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHTML;
+      }
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function copySummaryForZalo() {
+      if (!lastZaloSummary) return;
+      const ta = document.createElement('textarea');
+      ta.value = lastZaloSummary;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('copy-feedback').classList.remove('hidden');
+      } catch (e) {
+        console.error('Copy failed', e);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Teacher Dashboard Rendering
+    function renderTeacherTable() {
+      const tbody = document.getElementById('teacher-table-body');
+      const search = (document.getElementById('teacher-search')?.value || '').trim().toLowerCase();
+      const partFilter = document.getElementById('teacher-part-filter')?.value || 'all';
+      const all = window.allSubmissions || [];
+
+      const filtered = all.filter(item => {
+        const matchPart = partFilter === 'all' || item.part === partFilter;
+        const matchSearch = !search ||
+          (item.studentName || '').toLowerCase().includes(search) ||
+          (item.studentClass || '').toLowerCase().includes(search);
+        return matchPart && matchSearch;
+      });
+
+      document.getElementById('teacher-total-count').textContent = all.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="px-4 py-12 text-center text-slate-400">
+              Chưa có bài nộp nào phù hợp. Khi học sinh bấm "Nộp bài / Gửi kết quả cho thầy", kết quả sẽ hiện ngay tại đây.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, idx) => {
+        const wrongText = Array.isArray(item.wrongItems) && item.wrongItems.length
+          ? item.wrongItems.join(', ')
+          : 'Không có';
+        const scoreColor = item.score10 >= 8 ? 'bg-emerald-100 text-emerald-800'
+          : item.score10 >= 5 ? 'bg-amber-100 text-amber-800'
+          : 'bg-red-100 text-red-800';
+        const timeDisplay = item.timeStr || (item.submittedAt ? new Date(item.submittedAt).toLocaleString('vi-VN') : '-');
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="px-4 py-3 text-center text-slate-500 font-medium">${idx + 1}</td>
+            <td class="px-4 py-3 font-semibold text-slate-800">${item.studentName || '-'}</td>
+            <td class="px-4 py-3 text-center text-slate-700">${item.studentClass || '-'}</td>
+            <td class="px-4 py-3 text-sky-700 font-medium whitespace-nowrap">${item.part || '-'}</td>
+            <td class="px-4 py-3 text-center font-semibold text-slate-700">${item.correctCount ?? 0}/${item.totalQuestions ?? 50}</td>
+            <td class="px-4 py-3 text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${scoreColor}">
+                ${item.score10 ?? 0}/10
+              </span>
+            </td>
+            <td class="px-4 py-3 text-xs text-red-600 max-w-[200px] break-words">${wrongText}</td>
+            <td class="px-4 py-3 text-xs text-slate-500 whitespace-nowrap">${timeDisplay}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+    window.renderTeacherTable = renderTeacherTable;
+
+    // Export CSV (with UTF-8 BOM for Excel Vietnamese support)
+    function exportCSV() {
+      const all = window.allSubmissions || [];
+      if (all.length === 0) return;
+
+      const headers = ['STT', 'Họ và tên', 'Lớp', 'Phần làm', 'Đã làm', 'Số câu đúng', 'Tổng số câu', 'Điểm (/10)', 'Tỷ lệ (%)', 'Câu sai', 'Thời gian nộp'];
+      const rows = all.map((item, idx) => [
+        idx + 1,
+        `"${(item.studentName || '').replace(/"/g, '""')}"`,
+        `"${(item.studentClass || '').replace(/"/g, '""')}"`,
+        `"${(item.part || '').replace(/"/g, '""')}"`,
+        item.answeredCount ?? 0,
+        item.correctCount ?? 0,
+        item.totalQuestions ?? 50,
+        item.score10 ?? 0,
+        item.percentage ?? 0,
+        `"${Array.isArray(item.wrongItems) ? item.wrongItems.join(', ') : ''}"`,
+        `"${item.timeStr || (item.submittedAt ? new Date(item.submittedAt).toLocaleString('vi-VN') : '')}"`
+      ].join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bang_diem_phat_am_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function openClearAllModal() {
+      document.getElementById('clear-modal').classList.remove('hidden');
+    }
+
+    async function confirmClearAllScores() {
+      await window.clearAllSubmissionsFromCloud();
+      document.getElementById('clear-modal').classList.add('hidden');
+    }
+
+    // Filter button listeners
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+    });
+
+    // Reset modal listeners
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (currentExIndex === -1) return;
+      document.getElementById('reset-modal-title').textContent = EXERCISES[currentExIndex].tabLabel;
+      resetModal.classList.remove('hidden');
+    });
+    document.getElementById('cancel-reset').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+    });
+    document.getElementById('confirm-reset').addEventListener('click', () => {
+      const ex = EXERCISES[currentExIndex];
+      ex.questions.forEach(q => {
+        delete userAnswers[`${ex.id}_${q.num}`];
+      });
+      resetModal.classList.add('hidden');
+      renderTabs();
+      updateStats();
+      renderQuestions();
+    });
+
+    // Preload voices
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // Init
+    renderTabs();
+    updateStats();
+    renderQuestions();
+  </script>
+</body>
+</html>
