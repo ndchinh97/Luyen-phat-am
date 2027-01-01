@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BÀI TẬP TỰ LUYỆN TRỌNG ÂM (PRIMARY STRESS PRACTICE)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body, h1, h2, h3, h4, button, input, select, textarea {
+      font-family: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      background-color: #f0f7ff;
+    }
+    .clickable-word {
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 2px 6px;
+      margin: -2px -6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .clickable-word:hover {
+      background-color: rgba(14, 165, 233, 0.14);
+      color: #0284c7;
+    }
+    .word-speaking {
+      background-color: #bae6fd !important;
+      color: #0369a1 !important;
+    }
+    .speaker-btn:active {
+      transform: scale(0.92);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-sky-600 to-indigo-700 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-7 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-normal leading-snug">
+        BÀI TẬP TỰ LUYỆN TRỌNG ÂM
+      </h1>
+      <p class="text-sky-100 text-sm sm:text-base font-medium mt-1">
+        (PRIMARY STRESS PRACTICE — 3 PHẦN • 150 CÂU HỎI)
+      </p>
+      <p class="text-sky-200 text-xs sm:text-sm mt-2">
+        Bấm trực tiếp vào từ hoặc biểu tượng <span class="inline-block bg-white/20 px-1.5 py-0.5 rounded">🔊</span> để nghe phát âm chuẩn; bấm vào chữ cái <strong>A / B / C / D</strong> hoặc vùng trống trong ô để chọn đáp án.
+      </p>
+    </div>
+  </header>
+
+  <!-- Student Info & Submit Bar -->
+  <section class="bg-white border-b border-sky-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-end gap-3">
+        <div class="flex-1">
+          <label for="student-name" class="block text-xs font-semibold text-slate-600 mb-1">
+            Họ và tên học sinh <span class="text-red-500">*</span>
+          </label>
+          <input
+            id="student-name"
+            type="text"
+            placeholder="Nhập họ và tên của em (ví dụ: Nguyễn Minh Anh)..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+          />
+        </div>
+        <div class="w-full md:w-44">
+          <label for="student-class" class="block text-xs font-semibold text-slate-600 mb-1">
+            Lớp
+          </label>
+          <input
+            id="student-class"
+            type="text"
+            placeholder="VD: 9A9, 8A1..."
+            list="class-suggestions"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+          />
+          <datalist id="class-suggestions">
+            <option value="6A1"></option>
+            <option value="7A1"></option>
+            <option value="8A1"></option>
+            <option value="9A1"></option>
+            <option value="9A9"></option>
+          </datalist>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-submit-result"
+            onclick="submitResult()"
+            class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 whitespace-nowrap"
+          >
+            <span>📤</span>
+            <span>Nộp bài / Gửi kết quả cho thầy</span>
+          </button>
+        </div>
+      </div>
+      <div id="submit-inline-msg" class="hidden mt-2 text-xs font-semibold"></div>
+    </div>
+  </section>
+
+  <!-- Main Sticky Dashboard & Tabs -->
+  <div class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-sky-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 pt-3 pb-2">
+      <div class="flex overflow-x-auto no-scrollbar gap-2 pb-2" id="tabs-container"></div>
+
+      <div id="exercise-toolbar">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+            <div class="bg-slate-100 px-3 py-1.5 rounded-lg font-medium text-slate-700">
+              Đã làm: <span id="stat-done" class="font-bold text-slate-900">0</span>/50
+            </div>
+            <div class="bg-green-50 border border-green-200 px-3 py-1.5 rounded-lg font-medium text-green-700">
+              Đúng: <span id="stat-correct" class="font-bold">0</span>
+            </div>
+            <div class="bg-red-50 border border-red-200 px-3 py-1.5 rounded-lg font-medium text-red-700">
+              Sai: <span id="stat-wrong" class="font-bold">0</span>
+            </div>
+            <div class="bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-lg font-medium text-sky-700">
+              Điểm: <span id="stat-score" class="font-bold">0%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex bg-slate-100 p-1 rounded-lg text-xs font-medium">
+              <button data-filter="all" class="filter-btn px-2.5 py-1 rounded-md bg-white text-sky-700 shadow-sm transition">Tất cả</button>
+              <button data-filter="unanswered" class="filter-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Chưa làm</button>
+              <button data-filter="wrong" class="filter-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Câu sai</button>
+            </div>
+            <button id="btn-reset" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition">
+              Làm lại phần này
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mt-2.5">
+          <div id="progress-bar" class="bg-sky-500 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <!-- Exercise View -->
+    <div id="exercise-view">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 mb-6 border border-sky-100 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 id="section-title" class="text-lg sm:text-xl font-bold text-slate-800">Exercise 1: Từ 2 âm tiết</h2>
+          <p id="section-desc" class="text-sm text-slate-500 mt-0.5">Chọn từ có vị trí trọng âm chính khác với 3 từ còn lại.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+          <span>Giọng đọc:</span>
+          <select id="voice-select" class="bg-white border border-slate-300 rounded-md px-2 py-1 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="en-US">Anh - Mỹ (en-US)</option>
+            <option value="en-GB">Anh - Anh (en-GB)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="questions-container" class="space-y-4"></div>
+
+      <div id="empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200">
+        <p class="text-4xl mb-2">🎉</p>
+        <p class="text-slate-700 font-semibold">Không có câu hỏi nào trong mục lọc này.</p>
+        <button onclick="setFilter('all')" class="mt-3 text-sm font-medium text-sky-600 hover:underline">Xem lại tất cả câu hỏi</button>
+      </div>
+    </div>
+
+    <!-- Teacher Dashboard View -->
+    <div id="teacher-view" class="hidden fade-in">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-sky-100 shadow-sm mb-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+              <span>📊</span> Bảng điểm giáo viên (Dành cho GV)
+            </h2>
+            <p class="text-sm text-slate-500 mt-0.5">
+              Lưu trữ tự động trên trình duyệt (localStorage). Tổng số bài nộp: <span id="teacher-total-count" class="font-bold text-sky-700">0</span>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-sm">
+              <span>📥</span> Xuất CSV / Excel
+            </button>
+            <button onclick="openClearAllModal()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <span>🗑️</span> Xóa bảng điểm
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="teacher-search"
+            type="text"
+            oninput="renderTeacherTable()"
+            placeholder="Tìm theo tên học sinh hoặc lớp (ví dụ: Minh Anh, 9A9)..."
+            class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+          <select
+            id="teacher-part-filter"
+            onchange="renderTeacherTable()"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+          >
+            <option value="all">Tất cả các phần</option>
+            <option value="Ex 1: 2 âm tiết">Ex 1: 2 âm tiết</option>
+            <option value="Ex 2: 3+ âm tiết">Ex 2: 3+ âm tiết</option>
+            <option value="Ex 3: Tổng hợp">Ex 3: Tổng hợp</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600 font-bold">
+              <tr>
+                <th class="px-4 py-3 text-center w-12">STT</th>
+                <th class="px-4 py-3">Họ và tên</th>
+                <th class="px-4 py-3 text-center">Lớp</th>
+                <th class="px-4 py-3">Phần làm</th>
+                <th class="px-4 py-3 text-center">Số câu đúng</th>
+                <th class="px-4 py-3 text-center">Điểm (/10)</th>
+                <th class="px-4 py-3">Câu sai</th>
+                <th class="px-4 py-3 whitespace-nowrap">Thời gian nộp</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Submit Success Modal -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 text-center fade-in">
+      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-3xl">✅</div>
+      <h3 class="text-xl font-extrabold text-slate-800">Đã lưu kết quả thành công!</h3>
+      <p class="text-sm text-slate-500 mt-1">Kết quả đã được ghi vào bảng điểm giáo viên. Em có thể sao chép để gửi Zalo cho thầy.</p>
+
+      <div id="submit-summary-box" class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-sm space-y-1.5"></div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 mt-5">
+        <button onclick="copySummaryForZalo()" class="flex-1 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition flex items-center justify-center gap-1.5">
+          <span>📋</span> <span>Sao chép kết quả (gửi Zalo)</span>
+        </button>
+        <button onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+          Đóng
+        </button>
+      </div>
+      <p id="copy-feedback" class="hidden text-xs font-semibold text-emerald-600 mt-2">Đã sao chép! Em có thể dán (Paste) vào Zalo để gửi cho thầy.</p>
+    </div>
+  </div>
+
+  <!-- Reset Current Part Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center fade-in">
+      <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3 text-xl">↺</div>
+      <h3 class="text-lg font-bold text-slate-800">Làm lại phần này?</h3>
+      <p class="text-sm text-slate-500 mt-1">Tất cả đáp án đã chọn trong <span id="reset-modal-title" class="font-semibold text-slate-700"></span> sẽ được xóa để làm lại từ đầu.</p>
+      <div class="flex gap-3 mt-5">
+        <button id="cancel-reset" class="flex-1 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Huỷ</button>
+        <button id="confirm-reset" class="flex-1 px-4 py-2 rounded-xl bg-amber-500 text-white font-semibold text-sm hover:bg-amber-600">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear All Scores Modal -->
+  <div id="clear-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center fade-in">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3 text-xl">🗑️</div>
+      <h3 class="text-lg font-bold text-slate-800">Xóa toàn bộ bảng điểm?</h3>
+      <p class="text-sm text-slate-500 mt-1">Tất cả kết quả đã lưu trên bảng điểm giáo viên sẽ bị xóa vĩnh viễn.</p>
+      <div class="flex gap-3 mt-5">
+        <button onclick="document.getElementById('clear-modal').classList.add('hidden')" class="flex-1 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Huỷ</button>
+        <button onclick="confirmClearAllScores()" class="flex-1 px-4 py-2 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700">Xóa hết</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10 text-center text-xs text-slate-500">
+    Trang web luyện trọng âm tiếng Anh tương tác • Hỗ trợ Text-to-Speech (Web Speech API)
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'stress_practice_submissions_v1';
+
+    // Data builder: items = [[word, stressSyllableNumber, ipa], ...]
+    function makeQ(num, items, answer, rule = '') {
+      return { num, items, answer, rule };
+    }
+
+    const EXERCISES = [
+      {
+        id: 'ex1',
+        tabLabel: 'Ex 1: 2 âm tiết',
+        title: 'Exercise 1: Trọng âm từ 2 âm tiết',
+        desc: 'Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress.',
+        questions: [
+          makeQ(1, [['country', 1, '/ˈkʌntri/'], ['busy', 1, '/ˈbɪzi/'], ['lazy', 1, '/ˈleɪzi/'], ['discuss', 2, '/dɪˈskʌs/']], 3, 'Danh từ/tính từ 2 âm tiết thường nhấn âm 1; động từ "discuss" nhấn âm 2.'),
+          makeQ(2, [['open', 1, '/ˈəʊpən/'], ['police', 2, '/pəˈliːs/'], ['delay', 2, '/dɪˈleɪ/'], ['decide', 2, '/dɪˈsaɪd/']], 0, 'Động từ kết thúc bằng âm yếu "-en" như "open" nhấn âm 1.'),
+          makeQ(3, [['problem', 1, '/ˈprɒbləm/'], ['answer', 1, '/ˈɑːnsə/'], ['hotel', 2, '/həʊˈtel/'], ['children', 1, '/ˈtʃɪldrən/']], 2, 'Ngoại lệ danh từ 2 âm tiết "hotel" nhấn âm 2.'),
+          makeQ(4, [['avoid', 2, '/əˈvɔɪd/'], ['ocean', 1, '/ˈəʊʃən/'], ['happen', 1, '/ˈhæpən/'], ['finish', 1, '/ˈfɪnɪʃ/']], 0, 'Động từ "avoid" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(5, [['city', 1, '/ˈsɪti/'], ['bottle', 1, '/ˈbɒtəl/'], ['collect', 2, '/kəˈlekt/'], ['notebook', 1, '/ˈnəʊtbʊk/']], 2, 'Động từ "collect" nhấn âm 2; danh từ nhấn âm 1.'),
+          makeQ(6, [['student', 1, '/ˈstjuːdənt/'], ['receive', 2, '/rɪˈsiːv/'], ['explore', 2, '/ɪkˈsplɔː/'], ['destroy', 2, '/dɪˈstrɔɪ/']], 0, 'Danh từ "student" nhấn âm 1; các động từ còn lại nhấn âm 2.'),
+          makeQ(7, [['fashion', 1, '/ˈfæʃən/'], ['famous', 1, '/ˈfeɪməs/'], ['purpose', 1, '/ˈpɜːpəs/'], ['prepare', 2, '/prɪˈpeə/']], 3, 'Động từ "prepare" nhấn âm 2; danh/tính từ nhấn âm 1.'),
+          makeQ(8, [['equal', 1, '/ˈiːkwəl/'], ['exist', 2, '/ɪɡˈzɪst/'], ['expect', 2, '/ɪkˈspekt/'], ['replace', 2, '/rɪˈpleɪs/']], 0, 'Tính từ "equal" nhấn âm 1; các động từ còn lại nhấn âm 2.'),
+          makeQ(9, [['pronounce', 2, '/prəˈnaʊns/'], ['divide', 2, '/dɪˈvaɪd/'], ['reduce', 2, '/rɪˈdjuːs/'], ['widen', 1, '/ˈwaɪdən/']], 3, 'Động từ tận cùng "-en" như "widen" nhấn âm 1.'),
+          makeQ(10, [['alone', 2, '/əˈləʊn/'], ['advise', 2, '/ədˈvaɪz/'], ['affect', 2, '/əˈfekt/'], ['armpit', 1, '/ˈɑːmpɪt/']], 3, 'Danh từ ghép "armpit" nhấn âm 1; các từ có tiền tố a- nhấn âm 2.'),
+          makeQ(11, [['option', 1, '/ˈɒpʃən/'], ['arrange', 2, '/əˈreɪndʒ/'], ['provide', 2, '/prəˈvaɪd/'], ['accept', 2, '/əkˈsept/']], 0, 'Danh từ "option" nhấn âm 1; các động từ nhấn âm 2.'),
+          makeQ(12, [['arrive', 2, '/əˈraɪv/'], ['perform', 2, '/pəˈfɔːm/'], ['enter', 1, '/ˈentə/'], ['release', 2, '/rɪˈliːs/']], 2, 'Động từ "enter" có âm cuối yếu /ə/ nên nhấn âm 1.'),
+          makeQ(13, [['purchase', 1, '/ˈpɜːtʃəs/'], ['reduce', 2, '/rɪˈdjuːs/'], ['advise', 2, '/ədˈvaɪz/'], ['attend', 2, '/əˈtend/']], 0, '"purchase" nhấn âm 1; các động từ còn lại nhấn âm 2.'),
+          makeQ(14, [['carbon', 1, '/ˈkɑːbən/'], ['contain', 2, '/kənˈteɪn/'], ['police', 2, '/pəˈliːs/'], ['regret', 2, '/rɪˈɡret/']], 0, 'Danh từ "carbon" nhấn âm 1.'),
+          makeQ(15, [['career', 2, '/kəˈrɪə/'], ['teacher', 1, '/ˈtiːtʃə/'], ['author', 1, '/ˈɔːθə/'], ['singer', 1, '/ˈsɪŋə/']], 0, 'Ngoại lệ danh từ "career" nhấn âm 2 (âm -eer).'),
+          makeQ(16, [['arrive', 2, '/əˈraɪv/'], ['study', 1, '/ˈstʌdi/'], ['damage', 1, '/ˈdæmɪdʒ/'], ['actress', 1, '/ˈæktrəs/']], 0, 'Động từ "arrive" nhấn âm 2.'),
+          makeQ(17, [['regret', 2, '/rɪˈɡret/'], ['selfish', 1, '/ˈselfɪʃ/'], ['purpose', 1, '/ˈpɜːpəs/'], ['castle', 1, '/ˈkɑːsəl/']], 0, 'Động từ "regret" nhấn âm 2.'),
+          makeQ(18, [['disease', 2, '/dɪˈziːz/'], ['humor', 1, '/ˈhjuːmə/'], ['cancer', 1, '/ˈkænsə/'], ['cattle', 1, '/ˈkætəl/']], 0, 'Danh từ "disease" nhấn âm 2 (âm dài /iː/).'),
+          makeQ(19, [['hundred', 1, '/ˈhʌndrəd/'], ['thousand', 1, '/ˈθaʊzənd/'], ['relic', 1, '/ˈrelɪk/'], ['rewrite', 2, '/ˌriːˈraɪt/']], 3, 'Động từ có tiền tố "re-" nhấn âm 2.'),
+          makeQ(20, [['finish', 1, '/ˈfɪnɪʃ/'], ['cover', 1, '/ˈkʌvə/'], ['perform', 2, '/pəˈfɔːm/'], ['quarter', 1, '/ˈkwɔːtə/']], 2, 'Động từ "perform" nhấn âm 2.'),
+          makeQ(21, [['relax', 2, '/rɪˈlæks/'], ['wonder', 1, '/ˈwʌndə/'], ['landfill', 1, '/ˈlændfɪl/'], ['special', 1, '/ˈspeʃəl/']], 0, 'Động từ "relax" nhấn âm 2.'),
+          makeQ(22, [['baby', 1, '/ˈbeɪbi/'], ['novel', 1, '/ˈnɒvəl/'], ['picture', 1, '/ˈpɪktʃə/'], ['remind', 2, '/rɪˈmaɪnd/']], 3, 'Động từ "remind" nhấn âm 2.'),
+          makeQ(23, [['ancient', 1, '/ˈeɪnʃənt/'], ['knowledge', 1, '/ˈnɒlɪdʒ/'], ['language', 1, '/ˈlæŋɡwɪdʒ/'], ['mistake', 2, '/mɪˈsteɪk/']], 3, 'Danh từ "mistake" nhấn âm 2.'),
+          makeQ(24, [['freedom', 1, '/ˈfriːdəm/'], ['typhoon', 2, '/taɪˈfuːn/'], ['consist', 2, '/kənˈsɪst/'], ['prevent', 2, '/prɪˈvent/']], 0, 'Danh từ "freedom" (hậu tố -dom) nhấn âm 1.'),
+          makeQ(25, [['occur', 2, '/əˈkɜː/'], ['devote', 2, '/dɪˈvəʊt/'], ['landscape', 1, '/ˈlændskeɪp/'], ['compose', 2, '/kəmˈpəʊz/']], 2, 'Danh từ ghép "landscape" nhấn âm 1.'),
+          makeQ(26, [['supply', 2, '/səˈplaɪ/'], ['nature', 1, '/ˈneɪtʃə/'], ['angry', 1, '/ˈæŋɡri/'], ['peaceful', 1, '/ˈpiːsfəl/']], 0, 'Động từ "supply" nhấn âm 2.'),
+          makeQ(27, [['active', 1, '/ˈæktɪv/'], ['logic', 1, '/ˈlɒdʒɪk/'], ['amount', 2, '/əˈmaʊnt/'], ['service', 1, '/ˈsɜːvɪs/']], 2, 'Danh từ "amount" nhấn âm 2.'),
+          makeQ(28, [['complete', 2, '/kəmˈpliːt/'], ['usual', 1, '/ˈjuːʒuəl/'], ['excite', 2, '/ɪkˈsaɪt/'], ['technique', 2, '/tekˈniːk/']], 1, 'Tính từ "usual" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(29, [['advance', 2, '/ədˈvɑːns/'], ['design', 2, '/dɪˈzaɪn/'], ['thoughtful', 1, '/ˈθɔːtfəl/'], ['attract', 2, '/əˈtrækt/']], 2, 'Tính từ "thoughtful" nhấn âm 1.'),
+          makeQ(30, [['reduce', 2, '/rɪˈdjuːs/'], ['hardship', 1, '/ˈhɑːdʃɪp/'], ['winter', 1, '/ˈwɪntə/'], ['coastal', 1, '/ˈkəʊstəl/']], 0, 'Động từ "reduce" nhấn âm 2.'),
+          makeQ(31, [['support', 2, '/səˈpɔːt/'], ['question', 1, '/ˈkwestʃən/'], ['hi-tech', 2, '/ˌhaɪˈtek/'], ['mature', 2, '/məˈtʃʊə/']], 1, 'Danh từ "question" nhấn âm 1.'),
+          makeQ(32, [['event', 2, '/ɪˈvent/'], ['mobile', 1, '/ˈməʊbaɪl/'], ['former', 1, '/ˈfɔːmə/'], ['culture', 1, '/ˈkʌltʃə/']], 0, 'Danh từ "event" nhấn âm 2.'),
+          makeQ(33, [['sculpture', 1, '/ˈskʌlptʃə/'], ['preserve', 2, '/prɪˈzɜːv/'], ['feature', 1, '/ˈfiːtʃə/'], ['purple', 1, '/ˈpɜːpəl/']], 1, 'Động từ "preserve" nhấn âm 2.'),
+          makeQ(34, [['begin', 2, '/bɪˈɡɪn/'], ['mountain', 1, '/ˈmaʊntɪn/'], ['kingdom', 1, '/ˈkɪŋdəm/'], ['passage', 1, '/ˈpæsɪdʒ/']], 0, 'Động từ "begin" nhấn âm 2.'),
+          makeQ(35, [['earthquake', 1, '/ˈɜːθkweɪk/'], ['provide', 2, '/prəˈvaɪd/'], ['conserve', 2, '/kənˈsɜːv/'], ['pretend', 2, '/prɪˈtend/']], 0, 'Danh từ ghép "earthquake" nhấn âm 1.'),
+          makeQ(36, [['afford', 2, '/əˈfɔːd/'], ['expect', 2, '/ɪkˈspekt/'], ['guidance', 1, '/ˈɡaɪdəns/'], ['relaxed', 2, '/rɪˈlækst/']], 2, 'Danh từ "guidance" nhấn âm 1.'),
+          makeQ(37, [['worry', 1, '/ˈwʌri/'], ['igloo', 1, '/ˈɪɡluː/'], ['behave', 2, '/bɪˈheɪv/'], ['complex', 1, '/ˈkɒmpleks/']], 2, 'Động từ "behave" nhấn âm 2.'),
+          makeQ(38, [['honor', 1, '/ˈɒnə/'], ['nuclear', 1, '/ˈnjuːkliə/'], ['extend', 2, '/ɪkˈstend/'], ['tunnel', 1, '/ˈtʌnəl/']], 2, 'Động từ "extend" nhấn âm 2.'),
+          makeQ(39, [['involve', 2, '/ɪnˈvɒlv/'], ['rubbish', 1, '/ˈrʌbɪʃ/'], ['darkness', 1, '/ˈdɑːknəs/'], ['entrance', 1, '/ˈentrəns/']], 0, 'Động từ "involve" nhấn âm 2.'),
+          makeQ(40, [['mushroom', 1, '/ˈmʌʃruːm/'], ['allow', 2, '/əˈlaʊ/'], ['rubber', 1, '/ˈrʌbə/'], ['sandals', 1, '/ˈsændəlz/']], 1, 'Động từ "allow" nhấn âm 2.'),
+          makeQ(41, [['tourist', 1, '/ˈtʊərɪst/'], ['solar', 1, '/ˈsəʊlə/'], ['except', 2, '/ɪkˈsept/'], ['quiet', 1, '/ˈkwaɪət/']], 2, '"except" nhấn âm 2.'),
+          makeQ(42, [['attend', 2, '/əˈtend/'], ['agree', 2, '/əˈɡriː/'], ['visit', 1, '/ˈvɪzɪt/'], ['exchange', 2, '/ɪksˈtʃeɪndʒ/']], 2, 'Động từ "visit" nhấn âm 1.'),
+          makeQ(43, [['cycling', 1, '/ˈsaɪklɪŋ/'], ['checkout', 1, '/ˈtʃekaʊt/'], ['package', 1, '/ˈpækɪdʒ/'], ['explore', 2, '/ɪkˈsplɔː/']], 3, 'Động từ "explore" nhấn âm 2.'),
+          makeQ(44, [['layer', 1, '/ˈleɪə/'], ['skilful', 1, '/ˈskɪlfəl/'], ['conflict', 1, '/ˈkɒnflɪkt/'], ['depressed', 2, '/dɪˈprest/']], 3, 'Tính từ "depressed" nhấn âm 2.'),
+          makeQ(45, [['remote', 2, '/rɪˈməʊt/'], ['thirsty', 1, '/ˈθɜːsti/'], ['fortress', 1, '/ˈfɔːtrəs/'], ['workshop', 1, '/ˈwɜːkʃɒp/']], 0, 'Tính từ "remote" nhấn âm 2.'),
+          makeQ(46, [['consist', 2, '/kənˈsɪst/'], ['inspire', 2, '/ɪnˈspaɪə/'], ['logic', 1, '/ˈlɒdʒɪk/'], ['unique', 2, '/juːˈniːk/']], 2, 'Danh từ "logic" nhấn âm 1.'),
+          makeQ(47, [['casual', 1, '/ˈkæʒuəl/'], ['equal', 1, '/ˈiːkwəl/'], ['account', 2, '/əˈkaʊnt/'], ['sailor', 1, '/ˈseɪlə/']], 2, 'Danh từ "account" nhấn âm 2.'),
+          makeQ(48, [['champagne', 2, '/ʃæmˈpeɪn/'], ['fashion', 1, '/ˈfæʃən/'], ['poet', 1, '/ˈpəʊɪt/'], ['modest', 1, '/ˈmɒdɪst/']], 0, 'Ngoại lệ gốc Pháp "champagne" nhấn âm 2.'),
+          makeQ(49, [['order', 1, '/ˈɔːdə/'], ['limit', 1, '/ˈlɪmɪt/'], ['remote', 2, '/rɪˈməʊt/'], ['wander', 1, '/ˈwɒndə/']], 2, 'Tính từ "remote" nhấn âm 2.'),
+          makeQ(50, [['comment', 1, '/ˈkɒment/'], ['label', 1, '/ˈleɪbəl/'], ['website', 1, '/ˈwebsaɪt/'], ['expand', 2, '/ɪkˈspænd/']], 3, 'Động từ "expand" nhấn âm 2.')
+        ]
+      },
+      {
+        id: 'ex2',
+        tabLabel: 'Ex 2: 3+ âm tiết',
+        title: 'Exercise 2: Trọng âm từ 3+ âm tiết',
+        desc: 'Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress.',
+        questions: [
+          makeQ(1, [['popular', 1, '/ˈpɒpjələ/'], ['remember', 2, '/rɪˈmembə/'], ['factory', 1, '/ˈfæktəri/'], ['cultural', 1, '/ˈkʌltʃərəl/']], 1, '"remember" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(2, [['tradition', 2, '/trəˈdɪʃən/'], ['attractive', 2, '/əˈtræktɪv/'], ['connection', 2, '/kəˈnekʃən/'], ['information', 3, '/ˌɪnfəˈmeɪʃən/']], 3, 'Từ tận cùng "-tion" nhấn ngay trước nó: information (âm 3).'),
+          makeQ(3, [['quality', 1, '/ˈkwɒləti/'], ['romantic', 2, '/rəʊˈmæntɪk/'], ['telephone', 1, '/ˈtelɪfəʊn/'], ['different', 1, '/ˈdɪfərənt/']], 1, 'Từ tận cùng "-ic" nhấn ngay trước nó: romantic (âm 2).'),
+          makeQ(4, [['national', 1, '/ˈnæʃənəl/'], ['successful', 2, '/səkˈsesfəl/'], ['formation', 2, '/fɔːˈmeɪʃən/'], ['tomorrow', 2, '/təˈmɒrəʊ/']], 0, '"national" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(5, [['customer', 1, '/ˈkʌstəmə/'], ['evening', 1, '/ˈiːvnɪŋ/'], ['century', 1, '/ˈsentʃəri/'], ['imagine', 2, '/ɪˈmædʒɪn/']], 3, '"imagine" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(6, [['employment', 2, '/ɪmˈplɔɪmənt/'], ['athletics', 2, '/æθˈletɪks/'], ['pollution', 2, '/pəˈluːʃən/'], ['organize', 1, '/ˈɔːɡənaɪz/']], 3, 'Hậu tố "-ize" nhấn âm 3 từ cuối lên: organize (âm 1).'),
+          makeQ(7, [['population', 3, '/ˌpɒpjəˈleɪʃən/'], ['communicate', 2, '/kəˈmjuːnɪkeɪt/'], ['announcement', 2, '/əˈnaʊnsmənt/'], ['excitement', 2, '/ɪkˈsaɪtmənt/']], 0, 'Hậu tố "-tion" nhấn trước nó: population (âm 3).'),
+          makeQ(8, [['description', 2, '/dɪˈskrɪpʃən/'], ['practical', 1, '/ˈpræktɪkəl/'], ['convenient', 2, '/kənˈviːniənt/'], ['musician', 2, '/mjuːˈzɪʃən/']], 1, '"practical" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(9, [['biology', 2, '/baɪˈɒlədʒi/'], ['photography', 2, '/fəˈtɒɡrəfi/'], ['energy', 1, '/ˈenədʒi/'], ['apology', 2, '/əˈpɒlədʒi/']], 2, 'Từ tận cùng "-ogy/-phy" nhấn âm 3 từ cuối lên (âm 2); "energy" nhấn âm 1.'),
+          makeQ(10, [['scientist', 1, '/ˈsaɪəntɪst/'], ['ambitious', 2, '/æmˈbɪʃəs/'], ['chocolate', 1, '/ˈtʃɒklət/'], ['accident', 1, '/ˈæksɪdənt/']], 1, 'Hậu tố "-ious" nhấn ngay trước nó: ambitious (âm 2).'),
+          makeQ(11, [['encourage', 2, '/ɪnˈkʌrɪdʒ/'], ['important', 2, '/ɪmˈpɔːtənt/'], ['expression', 2, '/ɪkˈspreʃən/'], ['positive', 1, '/ˈpɒzətɪv/']], 3, '"positive" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(12, [['outstanding', 2, '/aʊtˈstændɪŋ/'], ['capital', 1, '/ˈkæpɪtəl/'], ['citadel', 1, '/ˈsɪtədel/'], ['dangerous', 1, '/ˈdeɪndʒərəs/']], 0, '"outstanding" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(13, [['charity', 1, '/ˈtʃærəti/'], ['creative', 2, '/kriˈeɪtɪv/'], ['confident', 1, '/ˈkɒnfɪdənt/'], ['curious', 1, '/ˈkjʊəriəs/']], 1, '"creative" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(14, [['animal', 1, '/ˈænɪməl/'], ['variety', 2, '/vəˈraɪəti/'], ['technology', 2, '/tekˈnɒlədʒi/'], ['fantastic', 2, '/fænˈtæstɪk/']], 0, '"animal" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(15, [['opportunity', 3, '/ˌɒpəˈtjuːnəti/'], ['terrible', 1, '/ˈterəbəl/'], ['character', 1, '/ˈkærəktə/'], ['balcony', 1, '/ˈbælkəni/']], 0, 'Hậu tố "-ity" nhấn ngay trước nó: opportunity (âm 3).'),
+          makeQ(16, [['government', 1, '/ˈɡʌvənmənt/'], ['computer', 2, '/kəmˈpjuːtə/'], ['expensive', 2, '/ɪkˈspensɪv/'], ['composer', 2, '/kəmˈpəʊzə/']], 0, '"government" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(17, [['entertain', 3, '/ˌentəˈteɪn/'], ['facility', 2, '/fəˈsɪləti/'], ['souvenir', 3, '/ˌsuːvəˈnɪə/'], ['overuse', 3, '/ˌəʊvəˈjuːz/']], 1, '"facility" nhấn âm 2; các từ còn lại nhấn âm 3.'),
+          makeQ(18, [['appearance', 2, '/əˈpɪərəns/'], ['original', 2, '/əˈrɪdʒənəl/'], ['industry', 1, '/ˈɪndəstri/'], ['production', 2, '/prəˈdʌkʃən/']], 2, '"industry" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(19, [['comfortable', 1, '/ˈkʌmftəbəl/'], ['beautiful', 1, '/ˈbjuːtɪfəl/'], ['Portuguese', 3, '/ˌpɔːtʃʊˈɡiːz/'], ['multiply', 1, '/ˈmʌltɪplaɪ/']], 2, 'Hậu tố "-ese" nhận trọng âm chính: Portuguese (âm 3).'),
+          makeQ(20, [['vegetable', 1, '/ˈvedʒtəbəl/'], ['usually', 1, '/ˈjuːʒuəli/'], ['managing', 1, '/ˈmænɪdʒɪŋ/'], ['comedian', 2, '/kəˈmiːdiən/']], 3, 'Hậu tố "-ian" nhấn ngay trước nó: comedian (âm 2).'),
+          makeQ(21, [['typical', 1, '/ˈtɪpɪkəl/'], ['museum', 2, '/mjuˈziːəm/'], ['interest', 1, '/ˈɪntrəst/'], ['cinema', 1, '/ˈsɪnəmə/']], 1, '"museum" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(22, [['academic', 3, '/ˌækəˈdemɪk/'], ['nationality', 3, '/ˌnæʃəˈnæləti/'], ['literature', 1, '/ˈlɪtrətʃə/'], ['preparation', 3, '/ˌprepəˈreɪʃən/']], 2, '"literature" nhấn âm 1; các từ còn lại nhấn âm 3.'),
+          makeQ(23, [['develop', 2, '/dɪˈveləp/'], ['experience', 2, '/ɪkˈspɪəriəns/'], ['material', 2, '/məˈtɪəriəl/'], ['understand', 3, '/ˌʌndəˈstænd/']], 3, '"understand" nhấn âm 3; các từ còn lại nhấn âm 2.'),
+          makeQ(24, [['recovery', 2, '/rɪˈkʌvəri/'], ['adventurous', 2, '/ədˈventʃərəs/'], ['interview', 1, '/ˈɪntəvjuː/'], ['connection', 2, '/kəˈnekʃən/']], 2, '"interview" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(25, [['newspaper', 1, '/ˈnjuːzpeɪpə/'], ['interesting', 1, '/ˈɪntrəstɪŋ/'], ['endanger', 2, '/ɪnˈdeɪndʒə/'], ['calculate', 1, '/ˈkælkjəleɪt/']], 2, '"endanger" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(26, [['carefully', 1, '/ˈkeəfəli/'], ['personally', 1, '/ˈpɜːsənəli/'], ['correctly', 2, '/kəˈrektli/'], ['differently', 1, '/ˈdɪfərəntli/']], 2, 'Trạng từ theo tính từ gốc: "correct" (2) → correctly (âm 2).'),
+          makeQ(27, [['loyalty', 1, '/ˈlɔɪəlti/'], ['memorable', 1, '/ˈmemərəbəl/'], ['incapable', 2, '/ɪnˈkeɪpəbəl/'], ['Internet', 1, '/ˈɪntənet/']], 2, '"incapable" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(28, [['occasion', 2, '/əˈkeɪʒən/'], ['government', 1, '/ˈɡʌvənmənt/'], ['sensitive', 1, '/ˈsensətɪv/'], ['national', 1, '/ˈnæʃənəl/']], 0, 'Hậu tố "-sion" nhấn ngay trước nó: occasion (âm 2).'),
+          makeQ(29, [['refugee', 3, '/ˌrefjʊˈdʒiː/'], ['trainee', 2, '/ˌtreɪˈniː/'], ['volunteer', 3, '/ˌvɒlənˈtɪə/'], ['pioneer', 3, '/ˌpaɪəˈnɪə/']], 1, 'Cả 4 đều nhấn vào hậu tố -ee/-eer, nhưng "trainee" chỉ có 2 âm tiết (âm 2).'),
+          makeQ(30, [['proposal', 2, '/prəˈpəʊzəl/'], ['chaotic', 2, '/keɪˈɒtɪk/'], ['organize', 1, '/ˈɔːɡənaɪz/'], ['intention', 2, '/ɪnˈtenʃən/']], 2, '"organize" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(31, [['expensive', 2, '/ɪkˈspensɪv/'], ['popular', 1, '/ˈpɒpjələ/'], ['exciting', 2, '/ɪkˈsaɪtɪŋ/'], ['important', 2, '/ɪmˈpɔːtənt/']], 1, '"popular" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(32, [['dictation', 2, '/dɪkˈteɪʃən/'], ['reservation', 3, '/ˌrezəˈveɪʃən/'], ['tradition', 2, '/trəˈdɪʃən/'], ['occasion', 2, '/əˈkeɪʒən/']], 1, '"reservation" nhấn âm 3; các từ còn lại nhấn âm 2.'),
+          makeQ(33, [['documentary', 3, '/ˌdɒkjəˈmentəri/'], ['biology', 2, '/baɪˈɒlədʒi/'], ['particular', 2, '/pəˈtɪkjələ/'], ['environment', 2, '/ɪnˈvaɪrənmənt/']], 0, '"documentary" nhấn âm 3; các từ còn lại nhấn âm 2.'),
+          makeQ(34, [['advertise', 1, '/ˈædvətaɪz/'], ['institute', 1, '/ˈɪnstɪtjuːt/'], ['candidate', 1, '/ˈkændɪdət/'], ['deposit', 2, '/dɪˈpɒzɪt/']], 3, '"deposit" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(35, [['economic', 3, '/ˌiːkəˈnɒmɪk/'], ['identity', 2, '/aɪˈdentəti/'], ['independent', 3, '/ˌɪndɪˈpendənt/'], ['pioneer', 3, '/ˌpaɪəˈnɪə/']], 1, '"identity" nhấn âm 2; các từ còn lại nhấn âm 3.'),
+          makeQ(36, [['privacy', 1, '/ˈpraɪvəsi/'], ['generation', 3, '/ˌdʒenəˈreɪʃən/'], ['operate', 1, '/ˈɒpəreɪt/'], ['compliment', 1, '/ˈkɒmplɪmənt/']], 1, 'Hậu tố "-tion" nhấn trước nó: generation (âm 3).'),
+          makeQ(37, [['literature', 1, '/ˈlɪtrətʃə/'], ['important', 2, '/ɪmˈpɔːtənt/'], ['minority', 2, '/maɪˈnɒrəti/'], ['distinguish', 2, '/dɪˈstɪŋɡwɪʃ/']], 0, '"literature" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(38, [['scientific', 3, '/ˌsaɪənˈtɪfɪk/'], ['destruction', 2, '/dɪˈstrʌkʃən/'], ['discovery', 2, '/dɪˈskʌvəri/'], ['development', 2, '/dɪˈveləpmənt/']], 0, 'Hậu tố "-ic" nhấn ngay trước nó: scientific (âm 3).'),
+          makeQ(39, [['necessary', 1, '/ˈnesəsəri/'], ['informative', 2, '/ɪnˈfɔːmətɪv/'], ['vegetable', 1, '/ˈvedʒtəbəl/'], ['company', 1, '/ˈkʌmpəni/']], 1, '"informative" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(40, [['adventure', 2, '/ədˈventʃə/'], ['generous', 1, '/ˈdʒenərəs/'], ['library', 1, '/ˈlaɪbrəri/'], ['wonderful', 1, '/ˈwʌndəfəl/']], 0, '"adventure" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(41, [['customer', 1, '/ˈkʌstəmə/'], ['mineral', 1, '/ˈmɪnərəl/'], ['priority', 2, '/praɪˈɒrəti/'], ['precious', 1, '/ˈpreʃəs/']], 2, 'Hậu tố "-ity" nhấn ngay trước nó: priority (âm 2).'),
+          makeQ(42, [['electronic', 3, '/ˌɪlekˈtrɒnɪk/'], ['behavior', 2, '/bɪˈheɪvjə/'], ['education', 3, '/ˌedʒʊˈkeɪʃən/'], ['entertain', 3, '/ˌentəˈteɪn/']], 1, '"behavior" nhấn âm 2; các từ còn lại nhấn âm 3.'),
+          makeQ(43, [['experience', 2, '/ɪkˈspɪəriəns/'], ['volcano', 2, '/vɒlˈkeɪnəʊ/'], ['temperature', 1, '/ˈtemprətʃə/'], ['available', 2, '/əˈveɪləbəl/']], 2, '"temperature" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(44, [['thunderstorm', 1, '/ˈθʌndəstɔːm/'], ['musical', 1, '/ˈmjuːzɪkəl/'], ['position', 2, '/pəˈzɪʃən/'], ['natural', 1, '/ˈnætʃərəl/']], 2, 'Hậu tố "-tion" nhấn trước nó: position (âm 2).'),
+          makeQ(45, [['terrific', 2, '/təˈrɪfɪk/'], ['historical', 2, '/hɪˈstɒrɪkəl/'], ['comfortable', 1, '/ˈkʌmftəbəl/'], ['remember', 2, '/rɪˈmembə/']], 2, '"comfortable" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(46, [['attraction', 2, '/əˈtrækʃən/'], ['humorous', 1, '/ˈhjuːmərəs/'], ['resources', 2, '/rɪˈsɔːsɪz/'], ['efficiency', 2, '/ɪˈfɪʃənsi/']], 1, '"humorous" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(47, [['encourage', 2, '/ɪnˈkʌrɪdʒ/'], ['decorate', 1, '/ˈdekəreɪt/'], ['commercial', 2, '/kəˈmɜːʃəl/'], ['community', 2, '/kəˈmjuːnəti/']], 1, 'Hậu tố "-ate" nhấn âm 3 từ cuối lên: decorate (âm 1).'),
+          makeQ(48, [['unpolluted', 3, '/ˌʌnpəˈluːtɪd/'], ['irresponsible', 3, '/ˌɪrɪˈspɒnsəbəl/'], ['beautifully', 1, '/ˈbjuːtɪfəli/'], ['concentration', 3, '/ˌkɒnsənˈtreɪʃən/']], 2, '"beautifully" nhấn âm 1; các từ còn lại nhấn âm 3.'),
+          makeQ(49, [['museum', 2, '/mjuˈziːəm/'], ['astronomy', 2, '/əˈstrɒnəmi/'], ['exercise', 1, '/ˈeksəsaɪz/'], ['example', 2, '/ɪɡˈzɑːmpəl/']], 2, '"exercise" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(50, [['powerful', 1, '/ˈpaʊəfəl/'], ['athletic', 2, '/æθˈletɪk/'], ['position', 2, '/pəˈzɪʃən/'], ['geography', 2, '/dʒiˈɒɡrəfi/']], 0, '"powerful" nhấn âm 1; các từ còn lại nhấn âm 2.')
+        ]
+      },
+      {
+        id: 'ex3',
+        tabLabel: 'Ex 3: Tổng hợp',
+        title: 'Exercise 3: Tổng hợp trọng âm',
+        desc: 'Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress.',
+        questions: [
+          makeQ(1, [['fabulous', 1, '/ˈfæbjələs/'], ['determine', 2, '/dɪˈtɜːmɪn/'], ['skyscraper', 1, '/ˈskaɪskreɪpə/'], ['numerous', 1, '/ˈnjuːmərəs/']], 1, '"determine" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(2, [['independent', 3, '/ˌɪndɪˈpendənt/'], ['emergency', 2, '/ɪˈmɜːdʒənsi/'], ['multinational', 3, '/ˌmʌltiˈnæʃənəl/'], ['geological', 3, '/ˌdʒiːəˈlɒdʒɪkəl/']], 1, '"emergency" nhấn âm 2; các từ còn lại nhấn âm 3.'),
+          makeQ(3, [['astronaut', 1, '/ˈæstrənɔːt/'], ['universe', 1, '/ˈjuːnɪvɜːs/'], ['affordable', 2, '/əˈfɔːdəbəl/'], ['confidence', 1, '/ˈkɒnfɪdəns/']], 2, '"affordable" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(4, [['leisure', 1, '/ˈleʒə/'], ['weather', 1, '/ˈweðə/'], ['coffee', 1, '/ˈkɒfi/'], ['alone', 2, '/əˈləʊn/']], 3, '"alone" nhấn âm 2; các danh từ còn lại nhấn âm 1.'),
+          makeQ(5, [['concentrate', 1, '/ˈkɒnsəntreɪt/'], ['community', 2, '/kəˈmjuːnəti/'], ['satisfied', 1, '/ˈsætɪsfaɪd/'], ['ancestor', 1, '/ˈænsestə/']], 1, '"community" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(6, [['electric', 2, '/ɪˈlektrɪk/'], ['diversity', 2, '/daɪˈvɜːsəti/'], ['recognize', 1, '/ˈrekəɡnaɪz/'], ['minority', 2, '/maɪˈnɒrəti/']], 2, '"recognize" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(7, [['gather', 1, '/ˈɡæðə/'], ['custom', 1, '/ˈkʌstəm/'], ['basic', 1, '/ˈbeɪsɪk/'], ['accept', 2, '/əkˈsept/']], 3, 'Động từ "accept" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(8, [['generation', 3, '/ˌdʒenəˈreɪʃən/'], ['commemorate', 2, '/kəˈmeməreɪt/'], ['aquatic', 2, '/əˈkwætɪk/'], ['pollutant', 2, '/pəˈluːtənt/']], 0, '"generation" nhấn âm 3; các từ còn lại nhấn âm 2.'),
+          makeQ(9, [['measure', 1, '/ˈmeʒə/'], ['untreated', 2, '/ʌnˈtriːtɪd/'], ['visual', 1, '/ˈvɪʒuəl/'], ['cattle', 1, '/ˈkætəl/']], 1, '"untreated" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(10, [['parade', 2, '/pəˈreɪd/'], ['earthquake', 1, '/ˈɜːθkweɪk/'], ['surface', 1, '/ˈsɜːfɪs/'], ['message', 1, '/ˈmesɪdʒ/']], 0, '"parade" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(11, [['handicraft', 1, '/ˈhændɪkrɑːft/'], ['originate', 2, '/əˈrɪdʒəneɪt/'], ['performance', 2, '/pəˈfɔːməns/'], ['delicious', 2, '/dɪˈlɪʃəs/']], 0, '"handicraft" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(12, [['pancake', 1, '/ˈpænkeɪk/'], ['helmet', 1, '/ˈhelmət/'], ['compass', 1, '/ˈkʌmpəs/'], ['consist', 2, '/kənˈsɪst/']], 3, 'Động từ "consist" nhấn âm 2; các danh từ còn lại nhấn âm 1.'),
+          makeQ(13, [['scholar', 1, '/ˈskɒlə/'], ['heritage', 1, '/ˈherɪtɪdʒ/'], ['academy', 2, '/əˈkædəmi/'], ['vehicle', 1, '/ˈviːɪkəl/']], 2, '"academy" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(14, [['adolescence', 3, '/ˌædəˈlesəns/'], ['simplicity', 2, '/sɪmˈplɪsəti/'], ['inaccessible', 3, '/ˌɪnəkˈsesəbəl/'], ['flexibility', 3, '/ˌfleksəˈbɪləti/']], 1, '"simplicity" nhấn âm 2; các từ còn lại nhấn âm 3.'),
+          makeQ(15, [['uncontrollably', 3, '/ˌʌnkənˈtrəʊləbli/'], ['Jupiter', 1, '/ˈdʒuːpɪtə/'], ['dangerous', 1, '/ˈdeɪndʒərəs/'], ['uniform', 1, '/ˈjuːnɪfɔːm/']], 0, '"uncontrollably" nhấn âm 3; các từ còn lại nhấn âm 1.'),
+          makeQ(16, [['retirement', 2, '/rɪˈtaɪəmənt/'], ['impression', 2, '/ɪmˈpreʃən/'], ['television', 1, '/ˈtelɪvɪʒən/'], ['financial', 2, '/faɪˈnænʃəl/']], 2, '"television" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(17, [['historic', 2, '/hɪˈstɒrɪk/'], ['organize', 1, '/ˈɔːɡənaɪz/'], ['personal', 1, '/ˈpɜːsənəl/'], ['brotherhood', 1, '/ˈbrʌðəhʊd/']], 0, 'Hậu tố "-ic" nhấn ngay trước nó: historic (âm 2).'),
+          makeQ(18, [['shampoo', 2, '/ʃæmˈpuː/'], ['coffee', 1, '/ˈkɒfi/'], ['payee', 2, '/ˌpeɪˈiː/'], ['include', 2, '/ɪnˈkluːd/']], 1, '"coffee" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(19, [['guarantee', 3, '/ˌɡærənˈtiː/'], ['investigate', 2, '/ɪnˈvestɪɡeɪt/'], ['illegal', 2, '/ɪˈliːɡəl/'], ['invader', 2, '/ɪnˈveɪdə/']], 0, 'Hậu tố "-ee" nhận trọng âm chính: guarantee (âm 3).'),
+          makeQ(20, [['automatic', 3, '/ˌɔːtəˈmætɪk/'], ['environment', 2, '/ɪnˈvaɪrənmənt/'], ['continuous', 2, '/kənˈtɪnjuəs/'], ['familiar', 2, '/fəˈmɪliə/']], 0, 'Hậu tố "-ic" nhấn trước nó: automatic (âm 3).'),
+          makeQ(21, [['apply', 2, '/əˈplaɪ/'], ['visit', 1, '/ˈvɪzɪt/'], ['appear', 2, '/əˈpɪə/'], ['attend', 2, '/əˈtend/']], 1, 'Động từ "visit" nhấn âm 1; các động từ còn lại nhấn âm 2.'),
+          makeQ(22, [['university', 3, '/ˌjuːnɪˈvɜːsəti/'], ['comfortable', 1, '/ˈkʌmftəbəl/'], ['compliment', 1, '/ˈkɒmplɪmənt/'], ['necessary', 1, '/ˈnesəsəri/']], 0, 'Hậu tố "-ity" nhấn ngay trước nó: university (âm 3).'),
+          makeQ(23, [['perfection', 2, '/pəˈfekʃən/'], ['computer', 2, '/kəmˈpjuːtə/'], ['fascinate', 1, '/ˈfæsɪneɪt/'], ['fantastic', 2, '/fænˈtæstɪk/']], 2, 'Hậu tố "-ate" nhấn âm 3 từ cuối lên: fascinate (âm 1).'),
+          makeQ(24, [['genuine', 1, '/ˈdʒenjuɪn/'], ['kangaroo', 3, '/ˌkæŋɡəˈruː/'], ['generous', 1, '/ˈdʒenərəs/'], ['fortunate', 1, '/ˈfɔːtʃənət/']], 1, 'Hậu tố "-oo" nhận trọng âm chính: kangaroo (âm 3).'),
+          makeQ(25, [['addition', 2, '/əˈdɪʃən/'], ['scientist', 1, '/ˈsaɪəntɪst/'], ['promotion', 2, '/prəˈməʊʃən/'], ['embarrass', 2, '/ɪmˈbærəs/']], 1, '"scientist" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(26, [['introduce', 3, '/ˌɪntrəˈdjuːs/'], ['majority', 2, '/məˈdʒɒrəti/'], ['intelligent', 2, '/ɪnˈtelɪdʒənt/'], ['opponent', 2, '/əˈpəʊnənt/']], 0, '"introduce" nhấn âm 3; các từ còn lại nhấn âm 2.'),
+          makeQ(27, [['unbelievable', 3, '/ˌʌnbɪˈliːvəbəl/'], ['entertainment', 3, '/ˌentəˈteɪnmənt/'], ['advertisement', 2, '/ədˈvɜːtɪsmənt/'], ['experience', 2, '/ɪkˈspɪəriəns/']], 0, 'Các câu A/B nhấn âm 3, C/D nhấn âm 2 (ưu tiên đáp án A theo đề gốc hoặc C/D tùy giọng đọc Anh-Anh/Anh-Mỹ).'),
+          makeQ(28, [['opposite', 1, '/ˈɒpəzɪt/'], ['difficult', 1, '/ˈdɪfɪkəlt/'], ['gymnastic', 2, '/dʒɪmˈnæstɪk/'], ['educate', 1, '/ˈedʒʊkeɪt/']], 2, 'Hậu tố "-ic" nhấn trước nó: gymnastic (âm 2).'),
+          makeQ(29, [['ambulance', 1, '/ˈæmbjələns/'], ['minority', 2, '/maɪˈnɒrəti/'], ['tragedy', 1, '/ˈtrædʒədi/'], ['industry', 1, '/ˈɪndəstri/']], 1, '"minority" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(30, [['dinosaur', 1, '/ˈdaɪnəsɔː/'], ['elephant', 1, '/ˈelɪfənt/'], ['kangaroo', 3, '/ˌkæŋɡəˈruː/'], ['buffalo', 1, '/ˈbʌfələʊ/']], 2, '"kangaroo" nhấn âm 3; các từ còn lại nhấn âm 1.'),
+          makeQ(31, [['edition', 2, '/ɪˈdɪʃən/'], ['tradition', 2, '/trəˈdɪʃən/'], ['different', 1, '/ˈdɪfərənt/'], ['expensive', 2, '/ɪkˈspensɪv/']], 2, '"different" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(32, [['participant', 2, '/pɑːˈtɪsɪpənt/'], ['advisable', 2, '/ədˈvaɪzəbəl/'], ['permission', 2, '/pəˈmɪʃən/'], ['atmosphere', 1, '/ˈætməsfɪə/']], 3, '"atmosphere" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(33, [['destination', 3, '/ˌdestɪˈneɪʃən/'], ['consider', 2, '/kənˈsɪdə/'], ['abnormal', 2, '/æbˈnɔːməl/'], ['impatient', 2, '/ɪmˈpeɪʃənt/']], 0, 'Hậu tố "-tion" nhấn trước nó: destination (âm 3).'),
+          makeQ(34, [['appropriate', 2, '/əˈprəʊpriət/'], ['several', 1, '/ˈsevrəl/'], ['economy', 2, '/ɪˈkɒnəmi/'], ['eliminate', 2, '/ɪˈlɪmɪneɪt/']], 1, '"several" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(35, [['agreement', 2, '/əˈɡriːmənt/'], ['continent', 1, '/ˈkɒntɪnənt/'], ['calculate', 1, '/ˈkælkjəleɪt/'], ['suitable', 1, '/ˈsuːtəbəl/']], 0, '"agreement" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(36, [['decision', 2, '/dɪˈsɪʒən/'], ['refusal', 2, '/rɪˈfjuːzəl/'], ['reference', 1, '/ˈrefərəns/'], ['advancement', 2, '/ədˈvɑːnsmənt/']], 2, '"reference" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(37, [['abroad', 2, '/əˈbrɔːd/'], ['consist', 2, '/kənˈsɪst/'], ['label', 1, '/ˈleɪbəl/'], ['attend', 2, '/əˈtend/']], 2, '"label" nhấn âm 1; các từ còn lại nhấn âm 2.'),
+          makeQ(38, [['mountaineer', 3, '/ˌmaʊntəˈnɪə/'], ['photography', 2, '/fəˈtɒɡrəfi/'], ['majority', 2, '/məˈdʒɒrəti/'], ['reliable', 2, '/rɪˈlaɪəbəl/']], 0, 'Hậu tố "-eer" nhận trọng âm chính: mountaineer (âm 3).'),
+          makeQ(39, [['activity', 2, '/ækˈtɪvəti/'], ['biologist', 2, '/baɪˈɒlədʒɪst/'], ['distribution', 3, '/ˌdɪstrɪˈbjuːʃən/'], ['considerate', 2, '/kənˈsɪdərət/']], 2, 'Hậu tố "-tion" nhấn trước nó: distribution (âm 3).'),
+          makeQ(40, [['outbreaks', 1, '/ˈaʊtbreɪks/'], ['outdoors', 2, '/ˌaʊtˈdɔːz/'], ['outskirts', 1, '/ˈaʊtskɜːts/'], ['outcomes', 1, '/ˈaʊtkʌmz/']], 1, 'Trạng từ "outdoors" nhấn âm 2; các danh từ ghép nhấn âm 1.'),
+          makeQ(41, [['wonderful', 1, '/ˈwʌndəfəl/'], ['permanent', 1, '/ˈpɜːmənənt/'], ['aquatic', 2, '/əˈkwætɪk/'], ['chocolate', 1, '/ˈtʃɒklət/']], 2, 'Hậu tố "-ic" nhấn trước nó: aquatic (âm 2).'),
+          makeQ(42, [['government', 1, '/ˈɡʌvənmənt/'], ['national', 1, '/ˈnæʃənəl/'], ['energy', 1, '/ˈenədʒi/'], ['financial', 2, '/faɪˈnænʃəl/']], 3, 'Hậu tố "-cial" nhấn trước nó: financial (âm 2).'),
+          makeQ(43, [['garbage', 1, '/ˈɡɑːbɪdʒ/'], ['arrange', 2, '/əˈreɪndʒ/'], ['global', 1, '/ˈɡləʊbəl/'], ['climate', 1, '/ˈklaɪmət/']], 1, 'Động từ "arrange" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(44, [['disaster', 2, '/dɪˈzɑːstə/'], ['tornado', 2, '/tɔːˈneɪdəʊ/'], ['countryside', 1, '/ˈkʌntrisaɪd/'], ['invention', 2, '/ɪnˈvenʃən/']], 2, 'Danh từ ghép "countryside" nhấn âm 1.'),
+          makeQ(45, [['interesting', 1, '/ˈɪntrəstɪŋ/'], ['impressive', 2, '/ɪmˈpresɪv/'], ['possible', 1, '/ˈpɒsəbəl/'], ['liveable', 1, '/ˈlɪvəbəl/']], 1, '"impressive" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(46, [['regular', 1, '/ˈreɡjələ/'], ['examine', 2, '/ɪɡˈzæmɪn/'], ['cultural', 1, '/ˈkʌltʃərəl/'], ['populous', 1, '/ˈpɒpjələs/']], 1, '"examine" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(47, [['engineer', 3, '/ˌendʒɪˈnɪə/'], ['competition', 3, '/ˌkɒmpəˈtɪʃən/'], ['restaurant', 1, '/ˈrestərɒnt/'], ['concentration', 3, '/ˌkɒnsənˈtreɪʃən/']], 2, '"restaurant" nhấn âm 1; các từ còn lại nhấn âm 3.'),
+          makeQ(48, [['optimistic', 3, '/ˌɒptɪˈmɪstɪk/'], ['unexpected', 3, '/ˌʌnɪkˈspektɪd/'], ['successful', 2, '/səkˈsesfəl/'], ['electricity', 3, '/ɪˌlekˈtrɪsəti/']], 2, '"successful" nhấn âm 2; các từ còn lại nhấn âm 3.'),
+          makeQ(49, [['capital', 1, '/ˈkæpɪtəl/'], ['tradition', 2, '/trəˈdɪʃən/'], ['different', 1, '/ˈdɪfərənt/'], ['opera', 1, '/ˈɒpərə/']], 1, '"tradition" nhấn âm 2; các từ còn lại nhấn âm 1.'),
+          makeQ(50, [['university', 3, '/ˌjuːnɪˈvɜːsəti/'], ['sociology', 3, '/ˌsəʊsiˈɒlədʒi/'], ['examination', 4, '/ɪɡˌzæmɪˈneɪʃən/'], ['entertainment', 3, '/ˌentəˈteɪnmənt/']], 2, '"examination" nhấn âm 4; các từ còn lại nhấn âm 3.')
+        ]
+      }
+    ];
+
+    // State
+    let currentExIndex = 0; // 0..2 or -1 for teacher dashboard
+    let currentFilter = 'all';
+    const userAnswers = {};
+    let lastZaloSummary = '';
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    function loadSubmissions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSubmissions(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.error('Lỗi lưu localStorage:', e);
+      }
+    }
+
+    // Speech Synthesis
+    function speakWord(text, triggerEl) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const lang = document.getElementById('voice-select').value || 'en-US';
+      utter.lang = lang;
+      utter.rate = 0.85;
+      utter.pitch = 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find(v => v.lang.toLowerCase() === lang.toLowerCase()) ||
+                    voices.find(v => v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+      if (match) utter.voice = match;
+
+      document.querySelectorAll('.word-speaking, .speaker-active').forEach(el => {
+        el.classList.remove('word-speaking', 'speaker-active', 'bg-sky-200', 'scale-110');
+      });
+
+      const optionCard = triggerEl ? triggerEl.closest('[data-option-card]') : null;
+      const wordEl = optionCard ? optionCard.querySelector('.clickable-word') : null;
+      const speakerEl = optionCard ? optionCard.querySelector('.speaker-btn') : null;
+
+      if (wordEl) wordEl.classList.add('word-speaking');
+      if (speakerEl) speakerEl.classList.add('bg-sky-200', 'scale-110', 'speaker-active');
+
+      const clear = () => {
+        if (wordEl) wordEl.classList.remove('word-speaking');
+        if (speakerEl) speakerEl.classList.remove('bg-sky-200', 'scale-110', 'speaker-active');
+      };
+      utter.onend = clear;
+      utter.onerror = clear;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('tabs-container');
+      const exTabs = EXERCISES.map((ex, idx) => {
+        const isActive = idx === currentExIndex;
+        const doneCount = ex.questions.filter(q => userAnswers[`${ex.id}_${q.num}`] !== undefined).length;
+        return `
+          <button
+            onclick="switchExercise(${idx})"
+            class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 border ${
+              isActive
+                ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-sky-50 hover:text-sky-700'
+            }"
+          >
+            <span>${ex.tabLabel}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-md ${isActive ? 'bg-white/20 text-white' : 'bg-white text-slate-500'}">
+              ${doneCount}/50
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const isTeacher = currentExIndex === -1;
+      const teacherTab = `
+        <button
+          onclick="switchToTeacher()"
+          class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 border ${
+            isTeacher
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+              : 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'
+          }"
+        >
+          <span>📊</span>
+          <span>Bảng điểm GV</span>
+        </button>
+      `;
+      container.innerHTML = exTabs + teacherTab;
+    }
+
+    function updateStats() {
+      if (currentExIndex === -1) return;
+      const ex = EXERCISES[currentExIndex];
+      let done = 0, correct = 0, wrong = 0;
+      ex.questions.forEach(q => {
+        const ans = userAnswers[`${ex.id}_${q.num}`];
+        if (ans !== undefined) {
+          done++;
+          if (ans === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      const score = done === 0 ? 0 : Math.round((correct / done) * 100);
+      document.getElementById('stat-done').textContent = done;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+      document.getElementById('stat-score').textContent = `${score}%`;
+      document.getElementById('progress-bar').style.width = `${(done / ex.questions.length) * 100}%`;
+    }
+
+    function renderQuestions() {
+      if (currentExIndex === -1) return;
+      const ex = EXERCISES[currentExIndex];
+      document.getElementById('section-title').textContent = ex.title;
+      document.getElementById('section-desc').textContent = ex.desc;
+
+      const container = document.getElementById('questions-container');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = ex.questions.filter(q => {
+        const ans = userAnswers[`${ex.id}_${q.num}`];
+        if (currentFilter === 'unanswered') return ans === undefined;
+        if (currentFilter === 'wrong') return ans !== undefined && ans !== q.answer;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered.map(q => {
+        const key = `${ex.id}_${q.num}`;
+        const userAns = userAnswers[key];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        const optionsHTML = q.items.map((item, i) => {
+          const word = item[0];
+          const safeWord = word.replace(/'/g, "\\'");
+          let cardClass = 'bg-slate-50 border-slate-200 hover:border-sky-300 hover:bg-sky-50/50 cursor-pointer';
+          let badgeClass = 'bg-white text-slate-600 border-slate-300';
+
+          if (isAnswered) {
+            if (i === q.answer) {
+              cardClass = 'bg-green-50 border-green-500 ring-1 ring-green-400';
+              badgeClass = 'bg-green-600 text-white border-green-600';
+            } else if (i === userAns) {
+              cardClass = 'bg-red-50 border-red-400 ring-1 ring-red-300';
+              badgeClass = 'bg-red-500 text-white border-red-500';
+            } else {
+              cardClass = 'bg-slate-50/60 border-slate-200 opacity-75';
+            }
+          }
+
+          return `
+            <div
+              data-option-card
+              onclick="selectAnswer('${ex.id}', ${q.num}, ${i})"
+              class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border transition select-none ${cardClass}"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 ${badgeClass}">
+                  ${LETTERS[i]}
+                </span>
+                <span
+                  title="Bấm để nghe phát âm"
+                  onclick="event.stopPropagation(); speakWord('${safeWord}', this)"
+                  class="clickable-word text-sm sm:text-base font-medium text-slate-800 truncate"
+                >${word}</span>
+              </div>
+              <button
+                type="button"
+                title="Nghe phát âm"
+                onclick="event.stopPropagation(); speakWord('${safeWord}', this)"
+                class="speaker-btn shrink-0 w-8 h-8 rounded-full bg-white border border-slate-200 hover:bg-sky-100 hover:border-sky-300 flex items-center justify-center text-sm shadow-sm transition"
+              >
+                🔊
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        let explanationHTML = '';
+        if (isAnswered) {
+          const breakdown = q.items.map((item, i) => {
+            const [w, stressPos, ipa] = item;
+            const isAns = i === q.answer;
+            return `
+              <div class="bg-white/90 rounded-lg px-2.5 py-2 border ${isAns ? 'border-green-400 ring-1 ring-green-200' : 'border-slate-200'}">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="font-bold text-slate-800 text-xs sm:text-sm">${LETTERS[i]}. ${w}</span>
+                  <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ${isAns ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-600'}">Âm ${stressPos}</span>
+                </div>
+                <div class="font-mono text-xs mt-1 ${isAns ? 'text-green-700 font-bold' : 'text-slate-600'}">${ipa}</div>
+              </div>
+            `;
+          }).join('');
+
+          const ansItem = q.items[q.answer];
+          explanationHTML = `
+            <div class="mt-4 p-3.5 sm:p-4 rounded-xl border fade-in ${
+              isCorrect ? 'bg-green-50/90 border-green-200' : 'bg-red-50/90 border-red-200'
+            }">
+              <div class="flex flex-wrap items-center gap-2 font-bold text-sm mb-2.5 ${isCorrect ? 'text-green-800' : 'text-red-800'}">
+                <span>${isCorrect ? '✅ Chính xác!' : '❌ Chưa chính xác!'}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${isCorrect ? 'bg-green-200/70 text-green-900' : 'bg-red-200/70 text-red-900'}">
+                  Đáp án đúng: ${LETTERS[q.answer]} (${ansItem[0]} — âm ${ansItem[1]})
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mb-2.5">
+                ${breakdown}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong>Giải thích:</strong> Từ <strong>${ansItem[0]}</strong> (<span class="font-mono text-sky-700 font-semibold">${ansItem[2]}</span>) có trọng âm chính rơi vào <strong>âm tiết thứ ${ansItem[1]}</strong>. ${q.rule}
+              </p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm hover:shadow transition" id="q-${ex.id}-${q.num}">
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center justify-center bg-sky-100 text-sky-800 text-xs font-bold px-2.5 py-1 rounded-lg">
+                Câu ${q.num}
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+              ${optionsHTML}
+            </div>
+            ${explanationHTML}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchExercise(idx) {
+      currentExIndex = idx;
+      document.getElementById('exercise-view').classList.remove('hidden');
+      document.getElementById('exercise-toolbar').classList.remove('hidden');
+      document.getElementById('teacher-view').classList.add('hidden');
+      renderTabs();
+      updateStats();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchToTeacher() {
+      currentExIndex = -1;
+      document.getElementById('exercise-view').classList.add('hidden');
+      document.getElementById('exercise-toolbar').classList.add('hidden');
+      document.getElementById('teacher-view').classList.remove('hidden');
+      renderTabs();
+      renderTeacherTable();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectAnswer(exId, num, optionIndex) {
+      userAnswers[`${exId}_${num}`] = optionIndex;
+      renderTabs();
+      updateStats();
+      renderQuestions();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'filter-btn px-2.5 py-1 rounded-md bg-white text-sky-700 shadow-sm transition';
+        } else {
+          btn.className = 'filter-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+      renderQuestions();
+    }
+
+    function submitResult() {
+      const nameInput = document.getElementById('student-name');
+      const classInput = document.getElementById('student-class');
+      const msgEl = document.getElementById('submit-inline-msg');
+      const studentName = nameInput.value.trim();
+      const studentClass = classInput.value.trim() || 'Chưa ghi';
+
+      if (!studentName) {
+        msgEl.textContent = '⚠️ Em vui lòng nhập Họ và tên trước khi nộp bài nhé!';
+        msgEl.className = 'mt-2 text-xs font-semibold text-red-600 block';
+        nameInput.focus();
+        nameInput.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+        setTimeout(() => nameInput.classList.remove('border-red-500', 'ring-2', 'ring-red-200'), 2500);
+        return;
+      }
+
+      const exIdx = currentExIndex === -1 ? 0 : currentExIndex;
+      const ex = EXERCISES[exIdx];
+      let answeredCount = 0;
+      let correctCount = 0;
+      const wrongItems = [];
+
+      ex.questions.forEach(q => {
+        const ans = userAnswers[`${ex.id}_${q.num}`];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (ans === q.answer) correctCount++;
+          else wrongItems.push(q.num);
+        }
+      });
+
+      if (answeredCount === 0) {
+        msgEl.textContent = `⚠️ Em chưa làm câu nào trong ${ex.tabLabel}. Hãy chọn ít nhất 1 câu trước khi nộp nhé!`;
+        msgEl.className = 'mt-2 text-xs font-semibold text-amber-700 block';
+        return;
+      }
+
+      msgEl.classList.add('hidden');
+      const totalQuestions = ex.questions.length;
+      const percentage = Math.round((correctCount / totalQuestions) * 100);
+      const score10 = Number(((correctCount / totalQuestions) * 10).toFixed(1));
+      const now = Date.now();
+      const timeStr = new Date(now).toLocaleString('vi-VN');
+
+      const record = {
+        studentName,
+        studentClass,
+        part: ex.tabLabel,
+        answeredCount,
+        correctCount,
+        totalQuestions,
+        score10,
+        percentage,
+        wrongItems,
+        submittedAt: now,
+        timeStr
+      };
+
+      const list = loadSubmissions();
+      list.unshift(record);
+      saveSubmissions(list);
+
+      lastZaloSummary =
+        `KẾT QUẢ BÀI TẬP TRỌNG ÂM\n` +
+        `• Học sinh: ${studentName}\n` +
+        `• Lớp: ${studentClass}\n` +
+        `• Phần làm: ${ex.tabLabel}\n` +
+        `• Đã làm: ${answeredCount}/${totalQuestions} câu\n` +
+        `• Số câu đúng: ${correctCount}/${totalQuestions} (${percentage}%)\n` +
+        `• Điểm: ${score10}/10\n` +
+        `• Các câu sai: ${wrongItems.length ? wrongItems.join(', ') : 'Không có'}\n` +
+        `• Thời gian nộp: ${timeStr}`;
+
+      document.getElementById('submit-summary-box').innerHTML = `
+        <div><span class="text-slate-500">Học sinh:</span> <strong class="text-slate-800">${studentName}</strong> (${studentClass})</div>
+        <div><span class="text-slate-500">Phần làm:</span> <strong class="text-sky-700">${ex.tabLabel}</strong></div>
+        <div><span class="text-slate-500">Số câu đúng:</span> <strong class="text-emerald-700">${correctCount}/${totalQuestions}</strong> (đã làm ${answeredCount} câu)</div>
+        <div><span class="text-slate-500">Điểm số:</span> <strong class="text-lg text-emerald-700">${score10}/10</strong> (${percentage}%)</div>
+        <div><span class="text-slate-500">Câu sai:</span> <span class="text-red-600 font-medium">${wrongItems.length ? wrongItems.join(', ') : 'Không có'}</span></div>
+      `;
+      document.getElementById('copy-feedback').classList.add('hidden');
+      document.getElementById('submit-modal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function copySummaryForZalo() {
+      if (!lastZaloSummary) return;
+      const ta = document.createElement('textarea');
+      ta.value = lastZaloSummary;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('copy-feedback').classList.remove('hidden');
+      } catch (e) {
+        console.error('Copy failed', e);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderTeacherTable() {
+      const tbody = document.getElementById('teacher-table-body');
+      const search = (document.getElementById('teacher-search')?.value || '').trim().toLowerCase();
+      const partFilter = document.getElementById('teacher-part-filter')?.value || 'all';
+      const all = loadSubmissions();
+
+      const filtered = all.filter(item => {
+        const matchPart = partFilter === 'all' || item.part === partFilter;
+        const matchSearch = !search ||
+          (item.studentName || '').toLowerCase().includes(search) ||
+          (item.studentClass || '').toLowerCase().includes(search);
+        return matchPart && matchSearch;
+      });
+
+      document.getElementById('teacher-total-count').textContent = all.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="px-4 py-12 text-center text-slate-400">
+              Chưa có bài nộp nào phù hợp. Khi học sinh bấm "Nộp bài / Gửi kết quả cho thầy", kết quả sẽ hiện ngay tại đây.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, idx) => {
+        const wrongText = Array.isArray(item.wrongItems) && item.wrongItems.length
+          ? item.wrongItems.join(', ')
+          : 'Không có';
+        const scoreColor = item.score10 >= 8 ? 'bg-emerald-100 text-emerald-800'
+          : item.score10 >= 5 ? 'bg-amber-100 text-amber-800'
+          : 'bg-red-100 text-red-800';
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="px-4 py-3 text-center text-slate-500 font-medium">${idx + 1}</td>
+            <td class="px-4 py-3 font-semibold text-slate-800">${item.studentName || '-'}</td>
+            <td class="px-4 py-3 text-center text-slate-700">${item.studentClass || '-'}</td>
+            <td class="px-4 py-3 text-sky-700 font-medium whitespace-nowrap">${item.part || '-'}</td>
+            <td class="px-4 py-3 text-center font-semibold text-slate-700">${item.correctCount ?? 0}/${item.totalQuestions ?? 50}</td>
+            <td class="px-4 py-3 text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${scoreColor}">
+                ${item.score10 ?? 0}/10
+              </span>
+            </td>
+            <td class="px-4 py-3 text-xs text-red-600 max-w-[200px] break-words">${wrongText}</td>
+            <td class="px-4 py-3 text-xs text-slate-500 whitespace-nowrap">${item.timeStr || '-'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportCSV() {
+      const all = loadSubmissions();
+      if (all.length === 0) return;
+
+      const headers = ['STT', 'Họ và tên', 'Lớp', 'Phần làm', 'Đã làm', 'Số câu đúng', 'Tổng số câu', 'Điểm (/10)', 'Tỷ lệ (%)', 'Câu sai', 'Thời gian nộp'];
+      const rows = all.map((item, idx) => [
+        idx + 1,
+        `"${(item.studentName || '').replace(/"/g, '""')}"`,
+        `"${(item.studentClass || '').replace(/"/g, '""')}"`,
+        `"${(item.part || '').replace(/"/g, '""')}"`,
+        item.answeredCount ?? 0,
+        item.correctCount ?? 0,
+        item.totalQuestions ?? 50,
+        item.score10 ?? 0,
+        item.percentage ?? 0,
+        `"${Array.isArray(item.wrongItems) ? item.wrongItems.join(', ') : ''}"`,
+        `"${item.timeStr || ''}"`
+      ].join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bang_diem_trong_am_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function openClearAllModal() {
+      document.getElementById('clear-modal').classList.remove('hidden');
+    }
+
+    function confirmClearAllScores() {
+      saveSubmissions([]);
+      renderTeacherTable();
+      document.getElementById('clear-modal').classList.add('hidden');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+    });
+
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (currentExIndex === -1) return;
+      document.getElementById('reset-modal-title').textContent = EXERCISES[currentExIndex].tabLabel;
+      resetModal.classList.remove('hidden');
+    });
+    document.getElementById('cancel-reset').addEventListener('click', () => resetModal.classList.add('hidden'));
+    document.getElementById('confirm-reset').addEventListener('click', () => {
+      const ex = EXERCISES[currentExIndex];
+      ex.questions.forEach(q => delete userAnswers[`${ex.id}_${q.num}`]);
+      resetModal.classList.add('hidden');
+      renderTabs();
+      updateStats();
+      renderQuestions();
+    });
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    renderTabs();
+    updateStats();
+    renderQuestions();
+  </script>
+</body>
+</html>
